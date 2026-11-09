@@ -243,6 +243,59 @@ body {
   }
 }
 
+/* About: an editorial introduction followed by a small photographic notebook. */
+.about-content .notion-collection-page-properties + .notion-text {
+  max-width: 39rem;
+  padding: 0;
+  color: var(--bl-fg);
+  font-size: clamp(1.1rem, 1.5vw, 1.35rem);
+  line-height: 2;
+  letter-spacing: 0.01em;
+}
+.about-content .notion-page > .notion-blank {
+  display: none;
+}
+.about-content .notion-page > .notion-text:has(+ .notion-row),
+.about-content .notion-page > .notion-text:has(+ .notion-asset-wrapper-image) {
+  margin-top: clamp(3.5rem, 7vw, 5.5rem);
+  padding: 0 0 1rem;
+  border-bottom: 1px solid var(--bl-line);
+  color: var(--bl-fg);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+.about-content .notion-page > .notion-row,
+.about-content .notion-page > .notion-asset-wrapper-image {
+  margin-top: 1.4rem;
+}
+.about-content .notion-asset-wrapper-image {
+  margin-bottom: 0;
+}
+.about-content .notion-asset-wrapper-image img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--bl-card);
+}
+.about-content .notion-asset-caption {
+  padding-top: 0.75rem;
+  color: var(--bl-muted);
+  font-size: 0.75rem;
+  text-align: left;
+}
+.about-content .notion-page > .notion-asset-wrapper-image {
+  max-width: calc((100% - min(32px, 4vw)) / 2);
+}
+@media (max-width: 640px) {
+  .about-content .notion-page > .notion-asset-wrapper-image {
+    max-width: 100%;
+  }
+  .about-content .notion-row .notion-column + .notion-column {
+    margin-top: 1.5rem;
+  }
+}
+
 /* ============ 文章详情 ============ */
 
 .post-body .notion {
