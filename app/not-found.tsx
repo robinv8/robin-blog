@@ -3,47 +3,28 @@ import Link from "next/link";
 import SiteHeader from "./components/Header";
 import Footer from "./components/Footer";
 import { PageShell } from "./components/Page";
-import NotFoundPath from "./components/NotFoundPath";
+import { T } from "./components/LangProvider";
 
-export const metadata: Metadata = {
-  title: "404",
-};
+export const metadata: Metadata = { title: "404" };
 
 export default function NotFound() {
   return (
     <PageShell>
       <SiteHeader />
-
-      <main className="flex min-h-[60vh] flex-col justify-center py-20">
-        <div className="max-w-2xl rounded-lg border border-bl-line bg-bl-panel p-6 font-mono text-[13px] leading-[2] md:p-8">
-          <p className="text-bl-muted">
-            ~/robin <span className="text-bl-acc">$</span> <span className="text-bl-fg">cd <NotFoundPath /></span>
-          </p>
-          <p className="text-bl-soft">cd: no such file or directory</p>
-          <p className="text-bl-muted">
-            ~/robin <span className="text-bl-acc">$</span> <span className="bl-cursor">▍</span>
-          </p>
-        </div>
-
-        <h1 className="mt-12 text-4xl font-bold tracking-tight md:text-[52px]">404</h1>
-        <p className="mt-4 max-w-xl text-[15px] leading-[1.8] text-bl-soft">
-          页面不存在，或者已经移到了别处。
-          <br />
-          <span className="text-bl-muted">This page doesn&rsquo;t exist, or it has moved.</span>
+      <main className="flex flex-1 flex-col justify-center py-20">
+        <p className="mb-4 font-serif text-2xl text-bl-acc">404</p>
+        <h1 className="font-serif text-4xl leading-tight sm:text-5xl">
+          <T zh="找不到这一页" en="Page not found" />
+        </h1>
+        <p className="mt-5 text-bl-soft">
+          <T zh="如果你在找一篇旧文章，可以试试搜索。" en="Looking for an older post? Try searching the archive." />
         </p>
-        <div className="mt-8 flex flex-wrap gap-6 font-mono text-xs">
-          <Link href="/" className="text-bl-acc hover:underline">
-            cd ~ →
-          </Link>
-          <Link href="/posts" className="text-bl-muted transition-colors hover:text-bl-acc">
-            ls posts/
-          </Link>
-          <Link href="/search" className="text-bl-muted transition-colors hover:text-bl-acc">
-            grep …
-          </Link>
+        <div className="mt-8 flex flex-wrap gap-6 text-sm">
+          <Link href="/"><T zh="回首页" en="Home" /></Link>
+          <Link href="/posts"><T zh="全部文章" en="All posts" /></Link>
+          <Link href="/search" className="text-bl-acc"><T zh="搜索文章 →" en="Search →" /></Link>
         </div>
       </main>
-
       <Footer />
     </PageShell>
   );

@@ -1,29 +1,33 @@
 import Link from "next/link";
-import dayjs from "dayjs";
+import { formatDate } from "@/lib/date";
 import type { Post } from "@/schema/post";
 
 export default function PostRow({
   post,
-  first = false,
-  dateFormat = "YYYY.MM.DD",
+  shortDate = false,
+  showSummary = false,
 }: {
   post: Post;
-  first?: boolean;
-  dateFormat?: string;
+  shortDate?: boolean;
+  showSummary?: boolean;
 }) {
+  const date = post.date ? formatDate(post.date) : "";
   return (
     <Link
-      href={`/posts/${post.slug}`}
-      className={`group grid grid-cols-[1fr_24px] items-baseline gap-x-6 gap-y-1 border-b border-bl-line py-5.5 md:grid-cols-[120px_1fr_24px] ${first ? "border-t" : ""}`}
+      href={`/posts/${encodeURIComponent(post.slug ?? post.id)}`}
+      className="flex items-baseline justify-between gap-4 py-[13px] text-base leading-[1.6] hover:text-bl-acc md:text-[17px]"
     >
-      <time className="col-span-2 font-mono text-[12.5px] text-bl-muted md:col-span-1">
-        {post.date ? dayjs(post.date).format(dateFormat) : ""}
-      </time>
-      <div className="min-w-0">
-        <h3 className="text-lg font-medium transition-colors group-hover:text-bl-acc">{post.title}</h3>
-        {post.summary && <p className="mt-1.5 line-clamp-1 text-sm text-bl-muted">{post.summary}</p>}
-      </div>
-      <span className="text-bl-muted transition-all group-hover:translate-x-1 group-hover:text-bl-acc">→</span>
+      <span className="min-w-0 text-balance [overflow-wrap:anywhere]">
+        {post.title}
+        {showSummary && post.summary && (
+          <span className="mt-1 line-clamp-2 text-sm leading-relaxed text-pretty text-bl-muted">{post.summary}</span>
+        )}
+      </span>
+      {date && (
+        <time dateTime={date} className="shrink-0 text-[13px] text-bl-muted tabular-nums md:text-sm">
+          {(shortDate ? date.slice(5) : date).replaceAll("-", ".")}
+        </time>
+      )}
     </Link>
   );
 }

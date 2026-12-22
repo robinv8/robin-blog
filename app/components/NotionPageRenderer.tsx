@@ -1,10 +1,10 @@
 "use client";
 
-import { useSyncExternalStore } from 'react';
+import { type ComponentProps, useSyncExternalStore } from 'react';
 import { NotionRenderer } from 'react-notion-x';
 import { useTheme } from 'next-themes';
 import { defaultMapImageUrl } from 'notion-utils';
-import type { Block } from 'notion-types';
+import type { Block, ExtendedRecordMap } from 'notion-types';
 import dynamic from 'next/dynamic';
 
 import 'react-notion-x/src/styles.css';
@@ -16,6 +16,11 @@ const Code = dynamic(() =>
 const Collection = dynamic(() =>
     import('react-notion-x/build/third-party/collection').then((m) => m.Collection)
 );
+// Page metadata is already rendered by the site. Only render actual embedded collections.
+function EmbeddedCollection(props: ComponentProps<typeof Collection>) {
+    return props.block.type === 'page' ? null : <Collection {...props} />;
+}
+
 const Equation = dynamic(() =>
     import('react-notion-x/build/third-party/equation').then((m) => m.Equation)
 );
@@ -32,8 +37,7 @@ const noopSubscribe = () => () => {};
 const mapImageUrl = (url: string | undefined, block: Block) =>
     block.type === 'bookmark' && url?.startsWith('http') ? url : defaultMapImageUrl(url, block);
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-export function NotionPageRenderer({ recordMap }: { recordMap: any }) {
+export function NotionPageRenderer({ recordMap }: { recordMap: ExtendedRecordMap }) {
     const { resolvedTheme } = useTheme();
     const mounted = useSyncExternalStore(noopSubscribe, () => true, () => false);
 
@@ -45,7 +49,7 @@ export function NotionPageRenderer({ recordMap }: { recordMap: any }) {
             mapImageUrl={mapImageUrl}
             components={{
                 Code,
-                Collection,
+                Collection: EmbeddedCollection,
                 Equation,
                 Pdf,
                 Modal

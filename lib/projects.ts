@@ -20,15 +20,15 @@ export const WORK_STATUS: Record<WorkStatus, { zh: string; en: string }> = {
   local: { zh: "本地", en: "LOCAL" },
 };
 
-/** Current public works. Token-use is a separate log, not a product here. */
+/** Current public works. */
 export const WORKS: Work[] = [
   {
     id: "dipian",
     zh: "底片",
     en: "DIPIAN",
     url: "https://dipian.robinren.me",
-    descZh: "拍歪了，不要紧，帮你改成最好看的一张。",
-    descEn: "Same subject, better camera position.",
+    descZh: "给拍好的照片换个构图。",
+    descEn: "Reframe a photo after taking it.",
     status: "live-charging",
   },
   {
@@ -36,8 +36,8 @@ export const WORKS: Work[] = [
     zh: "Aura",
     en: "Aura",
     url: "https://aura.robinren.me",
-    descZh: "每日一版。",
-    descEn: "Overnight digest.",
+    descZh: "每天整理一份阅读简报。",
+    descEn: "A daily reading digest.",
     status: "live",
   },
   {
@@ -45,8 +45,8 @@ export const WORKS: Work[] = [
     zh: "九州志",
     en: "JIUZHOU",
     url: "https://jiuzhou.world",
-    descZh: "方志写作。卷一：杭州·临安。不是软件产品。",
-    descEn: "Gazetteer writing. Vol. I: Hangzhou · Lin'an. Not a software product.",
+    descZh: "写地方志，从杭州临安写起。",
+    descEn: "A local gazetteer starting in Lin’an, Hangzhou.",
     status: "writing",
   },
   {
@@ -54,8 +54,8 @@ export const WORKS: Work[] = [
     zh: "会心",
     en: "HUIXIN",
     url: "https://huixin.robinren.me",
-    descZh: "卡住时下一句刚刚好。微信回复助手。",
-    descEn: "The next line, when you are stuck. A WeChat reply helper.",
+    descZh: "想不好怎么回微信时，看看有哪些回法。",
+    descEn: "Suggestions for replying to a WeChat message.",
     status: "shipped-quiet",
   },
   {
@@ -63,8 +63,8 @@ export const WORKS: Work[] = [
     zh: "md-converter",
     en: "md-converter",
     url: "https://md.robinren.me",
-    descZh: "大文件 / 扫描件转 Markdown。",
-    descEn: "Large files and scans to Markdown.",
+    descZh: "把大文件和扫描件转成 Markdown。",
+    descEn: "Convert large documents and scans to Markdown.",
     status: "live",
   },
   {
@@ -72,8 +72,8 @@ export const WORKS: Work[] = [
     zh: "Project Prompt",
     en: "Project Prompt",
     url: "https://project-prompt.com",
-    descZh: "写一条智能体能做完的 Goal。",
-    descEn: "Write the Goal that agents finish.",
+    descZh: "把想法写成编程助手能执行的任务。",
+    descEn: "Turn an idea into a task for a coding agent.",
     status: "live",
   },
 ];

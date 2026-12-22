@@ -8,14 +8,5 @@ export const metadata: Metadata = {
 };
 
 export default function FriendsPage() {
-  return (
-    <NotionContentPage
-      slug="friends"
-      no="06"
-      zh="友链"
-      en="Friends"
-      desc="朋友们的站点。"
-      descEn="Sites of my friends."
-    />
-  );
+  return <NotionContentPage slug="friends" zh="友链" en="Friends" />;
 }

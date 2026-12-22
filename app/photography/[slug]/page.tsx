@@ -1,13 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import dayjs from "dayjs";
+import { formatDate } from "@/lib/date";
+import { T } from "../../components/LangProvider";
+import styles from "../Album.module.css";
 import { getAllPosts, getPostBlocks } from "@/lib/notion";
 import { Post } from "@/schema/post";
 import SiteHeader from "../../components/Header";
 import Footer from "../../components/Footer";
-import { PageShell } from "../../components/Page";
+import { PageShell, PageHero } from "../../components/Page";
 import { NotionPageRenderer } from "../../components/NotionPageRenderer";
+
+export const revalidate = 300;
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -68,21 +72,20 @@ export default async function PhotographyDetail({ params }: Props) {
     <PageShell>
       <SiteHeader />
 
-      <main className="mx-auto max-w-3xl pt-14 md:pt-20">
-        <header className="mb-12 border-b border-bl-line pb-10">
-          <Link href="/photography" className="font-mono text-xs text-bl-muted transition-colors hover:text-bl-acc">
-            ← 全部摄影 / all photos
-          </Link>
-          <p className="mt-8 mb-5 font-mono text-xs text-bl-acc">{dayjs(post.date).format("YYYY.MM.DD")}</p>
-          <h1 className="text-3xl font-bold leading-tight tracking-tight md:text-[44px]">{post.title}</h1>
-          {post.summary && <p className="mt-6 max-w-xl text-[15px] leading-[1.8] text-bl-soft">{post.summary}</p>}
-        </header>
-
-        <article className="notion-content pb-8">
+      <main>
+        <PageHero
+          zh={post.title ?? "相册"}
+          en={post.title ?? "Album"}
+          desc={post.summary}
+          aside={<time dateTime={formatDate(post.date)}>{formatDate(post.date).replaceAll("-", ".")}</time>}
+        />
+        <article className={`notion-content ${styles.detail}`}>
           <NotionPageRenderer recordMap={blockMap} />
         </article>
+        <Link href="/photography" className="mt-10 inline-block text-sm text-bl-muted hover:text-bl-acc">
+          <T zh="← 全部相册" en="← All albums" />
+        </Link>
       </main>
-
       <Footer />
     </PageShell>
   );

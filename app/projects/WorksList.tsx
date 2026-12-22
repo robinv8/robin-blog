@@ -3,59 +3,33 @@
 import { SectionLabel } from "../components/Page";
 import { useLang } from "../components/LangProvider";
 import { WORKS, WORK_STATUS } from "@/lib/projects";
-
-function hostOf(url: string): string {
-  try {
-    return new URL(url).host;
-  } catch {
-    return url.replace(/^https?:\/\//, "").replace(/\/$/, "");
-  }
-}
+import styles from "./Projects.module.css";
 
 export default function WorksList() {
   const { lang } = useLang();
-  const isEn = lang === "en";
-
   return (
-    <section className="mb-24">
-      <SectionLabel no="02" zh="在线产品" en="shipped" aside={<span>{WORKS.length}</span>} />
-      <ul className="border-t border-bl-line">
-        {WORKS.map((work, i) => {
-          const status = WORK_STATUS[work.status];
-          const alt = isEn ? work.zh : work.en;
+    <section id="personal">
+      <SectionLabel zh="个人项目" en="Personal projects" />
+      <ul className={styles.list}>
+        {WORKS.map((work) => {
+          const description = lang === "en" ? work.descEn : work.descZh;
           const body = (
             <>
-              <span className="font-mono text-xs text-bl-muted">{String(i + 1).padStart(2, "0")}</span>
-              <div className="min-w-0">
-                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                  <h3 className="text-lg font-semibold tracking-tight text-bl-fg transition-colors group-hover:text-bl-acc">
-                    {isEn ? work.en : work.zh}
-                  </h3>
-                  {(work.zh !== work.en || work.aka) && (
-                    <span className="font-mono text-xs text-bl-muted">
-                      {[work.zh !== work.en ? alt : null, work.aka].filter(Boolean).join(" · ")}
-                    </span>
-                  )}
-                </div>
-                <p className="mt-1.5 text-[14.5px] leading-[1.75] text-bl-soft">{isEn ? work.descEn : work.descZh}</p>
-                {work.url && <p className="mt-1.5 font-mono text-xs text-bl-muted">{hostOf(work.url)} ↗</p>}
-              </div>
-              <span className="col-start-2 font-mono text-xs whitespace-nowrap text-bl-live md:col-start-auto md:justify-self-end">
-                ● {isEn ? status.en.toLowerCase() : status.zh}
-              </span>
+              <h3>
+                {work[lang]}
+                {work.aka && <span> · {work.aka}</span>}
+                {work.url && <span aria-hidden> ↗</span>}
+              </h3>
+              <p>{description}</p>
+              <span className={styles.status}>{WORK_STATUS[work.status][lang].toLowerCase()}</span>
             </>
           );
-          const rowClass =
-            "group grid grid-cols-[2.5rem_1fr] items-baseline gap-x-4 gap-y-2 border-b border-bl-line py-6 md:grid-cols-[3.5rem_1fr_auto] md:gap-x-8";
-
           return (
-            <li key={work.id}>
+            <li key={work.id} id={work.id}>
               {work.url ? (
-                <a href={work.url} target="_blank" rel="noopener noreferrer" className={rowClass}>
-                  {body}
-                </a>
+                <a href={work.url} target="_blank" rel="noopener noreferrer" className={styles.entry}>{body}</a>
               ) : (
-                <div className={rowClass}>{body}</div>
+                <div className={styles.entry}>{body}</div>
               )}
             </li>
           );

@@ -1,20 +1,24 @@
+"use client";
+
 import Link from "next/link";
-import Toggles from "./Toggles";
-import { siteConfig } from "@/site.config";
+import { usePathname } from "next/navigation";
+import { useLang } from "./LangProvider";
+import styles from "./Site.module.css";
 
 export default function Footer() {
+  const { lang } = useLang();
+  const en = lang === "en";
+  const path = usePathname();
   return (
-    <footer className="mt-24 flex flex-col justify-between gap-3 border-t border-bl-line pt-7 pb-16 font-mono text-xs text-bl-muted md:flex-row">
-      <span>
-        © 2014–{new Date().getFullYear()} Robin Ren ·{" "}
-        <a href={`mailto:${siteConfig.email}`} className="hover:text-bl-fg transition-colors">
-          {siteConfig.email}
-        </a>
-      </span>
-      <div className="flex gap-5">
-        <Toggles />
-        <Link href="/feed" className="hover:text-bl-fg transition-colors">rss</Link>
-        <a href="/sitemap.xml" className="hover:text-bl-fg transition-colors">sitemap</a>
+    <footer className={styles.footer}>
+      <div>
+        <span>© {new Date().getFullYear()} Robin Ren</span>
+        <nav aria-label={en ? "Elsewhere" : "更多"}>
+          <Link href="/books" aria-current={path === "/books" ? "page" : undefined}>{en ? "Books" : "书架"}</Link>
+          <Link href="/friends" aria-current={path === "/friends" ? "page" : undefined}>{en ? "Friends" : "友链"}</Link>
+          <Link href="/feed" prefetch={false}>RSS</Link>
+          <a href="/sitemap.xml">{en ? "Sitemap" : "站点地图"}</a>
+        </nav>
       </div>
     </footer>
   );

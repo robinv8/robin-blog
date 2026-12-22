@@ -1,7 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { Post } from "@/schema/post";
+import Link from "next/link";
+import { useMemo, useRef, useState } from "react";
+import type { Post } from "@/schema/post";
 import { getTags } from "@/lib/tags";
 import { postsForLang } from "@/lib/i18n";
 import { useLang } from "../components/LangProvider";
@@ -9,53 +10,74 @@ import PostRow from "../components/PostRow";
 
 export default function SearchClient({ posts }: { posts: Post[] }) {
   const [keyword, setKeyword] = useState("");
+  const input = useRef<HTMLInputElement>(null);
   const { lang } = useLang();
   const isEn = lang === "en";
   const langPosts = useMemo(() => postsForLang(posts, lang), [posts, lang]);
+  const query = keyword.trim().toLowerCase();
 
-  const results = useMemo(() => {
-    const k = keyword.trim().toLowerCase();
-    if (!k) return langPosts;
-    return langPosts.filter((post) => {
-      const inTitle = post.title?.toLowerCase().includes(k);
-      const inSummary = post.summary?.toLowerCase().includes(k);
-      const inTags = getTags(post).some((t) => t.toLowerCase().includes(k));
-      return inTitle || inSummary || inTags;
-    });
-  }, [keyword, langPosts]);
+  const results = query
+    ? langPosts.filter((post) =>
+        [post.title, post.summary, ...getTags(post)].some((text) => text?.toLowerCase().includes(query))
+      )
+    : langPosts;
+
+  function clear() {
+    setKeyword("");
+    input.current?.focus();
+  }
 
   return (
-    <div>
-      <label className="mb-4 flex items-center gap-3 rounded-lg border border-bl-line bg-bl-panel px-5 py-4 font-mono text-[15px] transition-colors focus-within:border-bl-acc">
-        <span className="shrink-0 whitespace-nowrap text-bl-acc">$ grep</span>
+    <>
+      <div role="search" className="flex items-center gap-3 border-b border-bl-muted pb-2 text-bl-muted focus-within:border-bl-acc">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" aria-hidden>
+          <circle cx="10.5" cy="10.5" r="7.5" />
+          <path d="m16 16 5 5" strokeLinecap="round" />
+        </svg>
         <input
-          type="text"
+          ref={input}
+          type="search"
           value={keyword}
-          onChange={(e) => setKeyword(e.target.value)}
-          placeholder={isEn ? "title, summary or tag…" : "标题、摘要或标签…"}
+          onChange={(event) => setKeyword(event.target.value)}
+          onKeyDown={(event) => {
+            if (event.key === "Escape" && !event.nativeEvent.isComposing) clear();
+          }}
+          placeholder={isEn ? "Title, summary or tag" : "输入标题、摘要或标签"}
           aria-label={isEn ? "Search posts" : "搜索文章"}
           autoFocus
-          className="w-full bg-transparent outline-none placeholder:text-bl-muted"
+          className="h-11 min-w-0 flex-1 bg-transparent text-lg text-bl-fg placeholder:text-bl-muted focus-visible:outline-none! md:text-xl [&::-webkit-search-cancel-button]:hidden"
         />
-      </label>
-
-      <p className="mb-6 font-mono text-xs text-bl-muted">
-        {results.length} {isEn ? "matches" : "篇匹配"}
-      </p>
-
-      <ul>
-        {results.map((post, i) => (
-          <li key={post.id}>
-            <PostRow post={post} first={i === 0} />
-          </li>
-        ))}
-      </ul>
-
-      {results.length === 0 && (
-        <p className="border-y border-bl-line py-16 text-center text-sm text-bl-muted">
-          {isEn ? `No results for "${keyword}"` : `没有找到与「${keyword}」相关的文章`}
+        {keyword && (
+          <button type="button" className="py-2 text-sm hover:text-bl-acc" onClick={clear}>
+            {isEn ? "Clear" : "清空"}
+          </button>
+        )}
+      </div>
+      <div className="mt-5 mb-4 flex items-baseline justify-between gap-4 text-sm text-bl-muted">
+        <p role="status">
+          {isEn
+            ? `${results.length} ${results.length === 1 ? "post" : "posts"}`
+            : `${results.length} 篇文章`}
         </p>
+        <Link href="/tags" className="hover:text-bl-acc">
+          {isEn ? "Browse by tag" : "按标签浏览"} <span aria-hidden>→</span>
+        </Link>
+      </div>
+      {results.length ? (
+        <ul>
+          {results.map((post) => (
+            <li key={post.id}>
+              <PostRow post={post} showSummary={!!query} />
+            </li>
+          ))}
+        </ul>
+      ) : query ? (
+        <p className="py-10 text-bl-soft [overflow-wrap:anywhere]">
+          {isEn ? `No posts found for “${keyword}”.` : `没有找到与「${keyword}」相关的文章。`}
+        </p>
+      ) : (
+        <p className="py-10 text-bl-soft">{isEn ? "No posts yet." : "暂无文章。"}</p>
       )}
-    </div>
+    </>
   );
 }

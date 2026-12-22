@@ -24,6 +24,7 @@ export type Role = {
   title: Bi;
   note: Bi;
   current?: boolean;
+  project?: string;
 };
 
 export const profile = {
@@ -58,8 +59,8 @@ export const works: Work[] = [
     org: { zh: "开源 · Apache-2.0", en: "Open source · Apache-2.0" },
     status: { zh: "v0.3.0", en: "v0.3.0" },
     desc: {
-      zh: "给 coding agents 的项目记忆层：一个 BRAIN.md 协议文件加零依赖 CLI，把项目的决策、约束和需求写成纯 Markdown，住在仓库里，随 git 流动。",
-      en: "A project memory layer for coding agents: one BRAIN.md protocol file plus a zero-dependency CLI that keeps decisions, constraints and requirements as plain Markdown in your repo.",
+      zh: "每次给编程助手开个新会话，都得再讲一遍项目里做过的决定。我把这些决定写进仓库里的 Markdown 文件，让助手换个会话也能接着用。",
+      en: "I kept explaining the same project decisions each time I started a new coding session. With brain.md I can keep those decisions in Markdown, right beside the code.",
     },
     stats: [
       { value: "550+★", label: { zh: "stars", en: "stars" } },
@@ -96,8 +97,8 @@ export const works: Work[] = [
     org: { zh: "Apache · 创始工程师 / PMC", en: "Apache · Founding Eng. / PMC" },
     status: { zh: "顶级项目", en: "top-level project" },
     desc: {
-      zh: "开源问答平台，从思否内部孵化，捐赠 Apache 并于 2024 年毕业为顶级项目。我从第一天参与，负责前端核心维护，主导插件系统与官方插件仓库。",
-      en: "An open-source Q&A platform, incubated inside SegmentFault, donated to Apache and graduated as a top-level project in 2024. On it from day one as a core frontend maintainer; I lead the plugin system and official plugins repo.",
+      zh: "在思否时，我们做了一套开源问答系统。我从第一天就参与了 Answer 的开发，主要负责前端和插件系统。后来它成了 Apache 的顶级项目。",
+      en: "At SegmentFault we built an open-source Q&A platform. I worked on the frontend and plugin system from day one, all the way to Answer becoming an Apache top-level project.",
     },
     stats: [
       { value: "15.7k★", label: { zh: "stars", en: "stars" } },
@@ -140,8 +141,8 @@ export const works: Work[] = [
     org: { zh: "SegmentFault · 前端架构师", en: "SegmentFault · Frontend Architect" },
     status: { zh: "已上线", en: "in production" },
     desc: {
-      zh: "主导老牌开发者社区从 PHP 模板渐进式迁移到 Next.js：按路由逐步切换、新旧并存、业务不停。维护成本、性能、SEO 与发布节奏全面改善。",
-      en: "Led the incremental migration of a long-running developer community from PHP templates to Next.js — route by route, old and new side by side, no downtime. Better maintainability, performance, SEO and release cadence.",
+      zh: "思否主站原来用 PHP 模板渲染。我带着一个两三人的前端小组，一页一页把它换成 Next.js。迁移期间，新旧页面一直同时在线。",
+      en: "I led a team of two to three engineers moving SegmentFault from PHP templates to Next.js. We switched one route at a time so the old and new pages could run side by side.",
     },
     stats: [
       { value: "2–3", label: { zh: "人", en: "engineers" } },
@@ -185,17 +186,20 @@ export const works: Work[] = [
 
 export const career: Role[] = [
   {
+    project: "brain-md",
     period: { zh: "2026.03 — 至今", en: "2026.03 — now" },
     title: { zh: "MindFly Lab · Founding Engineer", en: "MindFly Lab · Founding Engineer" },
     note: { zh: "从零打造 MindMux 与 brain.md", en: "Building MindMux and brain.md from scratch" },
     current: true,
   },
   {
+    project: "apache-answer",
     period: { zh: "2022.10 — 至今", en: "2022.10 — now" },
     title: { zh: "Apache Answer · 创始工程师 / PMC", en: "Apache Answer · Founding Engineer / PMC" },
     note: { zh: "前端核心维护，插件系统；2024 年成为 PMC 成员", en: "Core frontend maintainer, plugin system; PMC member since 2024" },
   },
   {
+    project: "segmentfault-nextjs",
     period: { zh: "2020.06 — 2026.02", en: "2020.06 — 2026.02" },
     title: { zh: "SegmentFault 思否 · 前端架构师", en: "SegmentFault · Frontend Architect" },
     note: { zh: "主站迁移 Next.js，前端架构与工程化", en: "Main site migration to Next.js, frontend architecture and tooling" },

@@ -7,10 +7,10 @@ import { LangProvider } from "./components/LangProvider";
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.link),
   title: {
-    default: "Robin Ren — 创始工程师，把 AI 产品从 0 做到 1",
+    default: "Robin Ren",
     template: "%s | Robin Ren",
   },
-  description: "创始工程师，把 AI 产品从 0 做到 1。Apache Answer PMC 成员，前思否前端架构师。",
+  description: "我是 Robin，住在杭州。这里有我写的文章、做过的项目和拍的照片。",
   keywords: siteConfig.keywords,
   alternates: {
     types: {
@@ -18,8 +18,8 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: "Robin Ren — Founding Engineer",
-    description: "创始工程师，把 AI 产品从 0 做到 1。Apache Answer PMC 成员，前思否前端架构师。",
+    title: "Robin Ren",
+    description: "我是 Robin，住在杭州。这里有我写的文章、做过的项目和拍的照片。",
     url: siteConfig.link,
     siteName: siteConfig.title,
     locale: siteConfig.language,
@@ -34,9 +34,6 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="zh-CN" className="scroll-smooth" suppressHydrationWarning>
-      <head>
-        <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
-      </head>
       <body className="relative min-h-screen bg-bl-bg text-bl-fg antialiased">
         <ThemeProvider
           attribute="class"

@@ -8,5 +8,6 @@ export interface Post {
     summary?: string;
     fullWidth?: boolean;
     page_cover?: string | null;
+    albumImages?: string[];
     [key: string]: unknown;
 }

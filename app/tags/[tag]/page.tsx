@@ -6,6 +6,7 @@ import { getTags, getAllTagsFromPosts } from "@/lib/tags";
 import { Post } from "@/schema/post";
 import SiteHeader from "../../components/Header";
 import Footer from "../../components/Footer";
+import { T } from "../../components/LangProvider";
 import PostList from "../../components/PostList";
 import { PageShell, PageHero } from "../../components/Page";
 
@@ -51,20 +52,23 @@ export default async function TagPage({ params }: Props) {
   return (
     <PageShell>
       <SiteHeader />
-      <PageHero
-        zh={`#${tag}`}
-        en={`#${tag}`}
-        desc={`共 ${count} 篇文章。`}
-        descEn={`${count} posts.`}
-      />
-
       <main>
-        <Link href="/tags" className="mb-8 inline-block font-mono text-xs text-bl-muted hover:text-bl-acc transition-colors">
-          ← 全部标签 / all tags
-        </Link>
-        <PostList posts={taggedPosts} />
+        <PageHero
+          zh={tag}
+          en={tag}
+          aside={
+            <div className="flex items-baseline gap-5 text-sm text-bl-muted">
+              <T zh={`${count} 篇文章`} en={`${count} ${count === 1 ? "post" : "posts"}`} />
+              <Link href="/tags" className="text-bl-soft hover:text-bl-acc">
+                <span aria-hidden>←</span> <T zh="全部标签" en="All tags" />
+              </Link>
+            </div>
+          }
+        />
+        <div className="border-t border-bl-line">
+          <PostList posts={taggedPosts} />
+        </div>
       </main>
-
       <Footer />
     </PageShell>
   );

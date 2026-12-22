@@ -2,51 +2,51 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getAllPosts } from "@/lib/notion";
 import { getAllTagsFromPosts } from "@/lib/tags";
-import { Post } from "@/schema/post";
 import SiteHeader from "../components/Header";
 import Footer from "../components/Footer";
+import { T } from "../components/LangProvider";
 import { PageShell, PageHero } from "../components/Page";
 
 export const metadata: Metadata = {
   title: "标签",
-  description: "按标签浏览所有文章",
+  description: "按标签浏览所有文章。",
 };
 
 export default async function TagsPage() {
-  const posts = (await getAllPosts({ onlyPost: true })) as Post[];
-  const tags = getAllTagsFromPosts(posts || []);
-  const sortedTags = Object.entries(tags).sort((a, b) => b[1] - a[1]);
+  const posts = (await getAllPosts({ onlyPost: true })) ?? [];
+  const tags = Object.entries(getAllTagsFromPosts(posts)).sort((a, b) => b[1] - a[1]);
 
   return (
     <PageShell>
       <SiteHeader />
-      <PageHero
-        zh="标签"
-        en="Tags"
-        desc={`共 ${sortedTags.length} 个标签。`}
-        descEn={`${sortedTags.length} tags in total.`}
-      />
-
       <main>
-        {sortedTags.length > 0 ? (
-          <ul className="flex flex-wrap gap-2.5">
-            {sortedTags.map(([tag, count]) => (
-              <li key={tag}>
+        <PageHero
+          zh="标签"
+          en="Tags"
+          aside={
+            <Link href="/posts" className="text-sm text-bl-muted hover:text-bl-acc">
+              <span aria-hidden>←</span> <T zh="全部文章" en="All posts" />
+            </Link>
+          }
+        />
+        {tags.length > 0 ? (
+          <ul className="grid gap-x-16 sm:grid-cols-2">
+            {tags.map(([tag, count]) => (
+              <li key={tag} className="min-w-0 border-t border-bl-line">
                 <Link
                   href={`/tags/${encodeURIComponent(tag)}`}
-                  className="group inline-flex items-baseline gap-2 rounded border border-bl-line px-3.5 py-2 font-mono text-[13px] transition-colors hover:border-bl-acc"
+                  className="flex items-baseline justify-between gap-4 py-4 hover:text-bl-acc md:text-[17px]"
                 >
-                  <span className="transition-colors group-hover:text-bl-acc">#{tag}</span>
-                  <span className="text-xs text-bl-muted">{count}</span>
+                  <span className="[overflow-wrap:anywhere]">{tag}</span>
+                  <span className="text-sm text-bl-muted tabular-nums">{count}</span>
                 </Link>
               </li>
             ))}
           </ul>
         ) : (
-          <p className="border-y border-bl-line py-10 text-center text-sm text-bl-muted">暂无标签 / No tags yet.</p>
+          <p className="text-bl-muted"><T zh="暂无标签。" en="No tags yet." /></p>
         )}
       </main>
-
       <Footer />
     </PageShell>
   );
