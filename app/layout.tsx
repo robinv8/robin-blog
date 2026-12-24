@@ -27,6 +27,10 @@ export const metadata: Metadata = {
   },
 };
 
+const gaMeasurementId = /^G-[A-Z0-9]+$/.test(siteConfig.gaMeasurementId)
+  ? siteConfig.gaMeasurementId
+  : "";
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -34,6 +38,23 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="zh-CN" className="scroll-smooth" suppressHydrationWarning>
+      {gaMeasurementId ? (
+        <head>
+          {/* Google tag (gtag.js) */}
+          <script
+            async
+            src={`https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}`}
+          />
+          <script
+            dangerouslySetInnerHTML={{
+              __html: `window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', '${gaMeasurementId}');`,
+            }}
+          />
+        </head>
+      ) : null}
       <body className="relative min-h-screen bg-bl-bg text-bl-fg antialiased">
         <ThemeProvider
           attribute="class"

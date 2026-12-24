@@ -14,6 +14,9 @@ export const siteConfig = {
     // SEO
     keywords: ['Blog', 'Tech', 'Life'],
 
+    // Google Analytics 4 (public measurement ID, not a secret)
+    gaMeasurementId: process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || 'G-H1LC7ZDT5T',
+
     // Blog settings
     postsPerPage: 10,
     sortByDate: true,
