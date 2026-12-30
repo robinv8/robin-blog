@@ -15,7 +15,7 @@ pnpm dev
 
 Cloudflare Workers Builds watches `robinv8/robin-blog` on `main` for the `robinren-me` Worker. Preview builds are disabled. The project root is `/`. Use `pnpm run ci:build` as the build command and `pnpm run ci:deploy` as the deploy command. Store `NOTION_PAGE_ID` as an encrypted build variable matching the Worker's runtime secret.
 
-The build runs ESLint, packages the Worker, and checks five prerendered pages before publishing. After deployment the same checks run against [robinren.me](https://robinren.me) and require the new Next.js build ID. A failed post-deploy check flags the release for investigation without automatically rolling back.
+The build runs ESLint, packages the Worker, and checks five prerendered pages, RSS, and the sitemap before publishing. After deployment the same checks run against [robinren.me](https://robinren.me) and require the new Next.js build ID on each HTML page. A failed post-deploy check flags the release for investigation without automatically rolling back.
 
 ### Manual release
 
