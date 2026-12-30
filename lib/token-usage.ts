@@ -1,6 +1,7 @@
 import { readFile } from "fs/promises";
 import path from "path";
 import { siteConfig } from "@/site.config";
+import { agentTokenUsageProject } from "@/content/projects/agent-token-usage";
 import { notionGetPage, normalizeRecordMap } from "@/lib/notion/api";
 import {
   parseTokenUsageFile,
@@ -19,7 +20,7 @@ export { parseTokenUsageFromRecordMap } from "./token-usage-record-map";
 
 async function loadTokenUsageFromFile(): Promise<TokenUsageFile | null> {
   try {
-    const file = path.join(process.cwd(), "public/data/token-usage.json");
+    const file = path.join(process.cwd(), agentTokenUsageProject.dataPath);
     const raw = await readFile(file, "utf8");
     return parseTokenUsageFile(raw);
   } catch {
@@ -43,7 +44,7 @@ async function loadTokenUsageFromNotion(): Promise<TokenUsageFile | null> {
   }
 }
 
-/** Server-only. Notion page first; public/data/token-usage.json if missing/invalid. */
+/** Server-only. Fall back to the archived file outside the public directory. */
 export async function loadTokenUsage(): Promise<TokenUsageFile | null> {
   const fromNotion = await loadTokenUsageFromNotion();
   if (fromNotion) return fromNotion;

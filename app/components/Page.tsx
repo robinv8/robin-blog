@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import type { ReactNode } from "react";
 import { useLang } from "./LangProvider";
 import styles from "./Site.module.css";
@@ -16,18 +17,30 @@ type HeadingProps = {
   no?: string;
 };
 
-export function PageHero({
-  zh, en, desc, descEn, aside, id,
-}: HeadingProps & { desc?: string; descEn?: string }) {
+type HeroProps = HeadingProps & {
+  desc?: string;
+  descEn?: string;
+  illustration?: "typewriter" | "printer" | "coffee";
+  children?: ReactNode;
+};
+
+export function PageHero({ zh, en, desc, descEn, aside, id, illustration, children }: HeroProps) {
   const { lang } = useLang();
   const description = lang === "en" ? descEn ?? desc : desc;
   return (
-    <div className={styles.hero} id={id}>
+    <div className={styles.hero} id={id} data-art={illustration}>
       <div>
         <h1>{lang === "en" ? en : zh}</h1>
         {description && <p>{description}</p>}
+        {children}
+        {illustration && aside && <div className={styles.below}>{aside}</div>}
       </div>
-      {aside}
+      {illustration ? (
+        <div className={styles.model} aria-hidden>
+          <Image src={`/${illustration}.webp`} alt="" width={illustration === "printer" ? 720 : 900}
+            height={illustration === "printer" ? 720 : 600} unoptimized preload />
+        </div>
+      ) : aside}
     </div>
   );
 }

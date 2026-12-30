@@ -12,6 +12,7 @@ function LangSwitch() {
     <button
       onClick={() => setLang(lang === "zh" ? "en" : "zh")}
       title={lang === "zh" ? "Switch to English" : "切换到中文"}
+      aria-label={lang === "zh" ? "Switch to English" : "切换到中文"}
     >
       {lang === "zh" ? "EN" : "中"}
     </button>
@@ -26,7 +27,8 @@ function ThemeSwitch() {
   const label = isDark ? (lang === "en" ? "light" : "浅色") : lang === "en" ? "dark" : "深色";
 
   return (
-    <button onClick={() => setTheme(isDark ? "light" : "dark")} title={label} aria-label={label}>
+    <button onClick={() => setTheme(isDark ? "light" : "dark")} title={label}
+      aria-label={lang === "en" ? `Switch to ${label} mode` : `切换到${label}模式`}>
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
         {isDark ? (
           <>

@@ -1,0 +1,24 @@
+diff --git a/build/index.js b/build/index.js
+index cbcb3b3c0594ca78a50799c05e3b33687a8a7609..510446549b1659b979570dbedd743d768922c135 100644
+--- a/build/index.js
++++ b/build/index.js
+@@ -2881,7 +2881,7 @@ function Block(props) {
+           );
+         } else {
+           return /* @__PURE__ */ jsxs14(
+-            "main",
++            "div",
+             {
+               className: cs(
+                 "notion",
+@@ -2964,7 +2964,9 @@ function Block(props) {
+         /* @__PURE__ */ jsx32("span", { className: "notion-h-title", children: /* @__PURE__ */ jsx32(Text, { value: block.properties.title, block }) })
+       ] });
+       let headerBlock = null;
+-      if (isH1) {
++      if (!fullPage && indentLevel !== void 0) {
++        headerBlock = jsx32("h" + Math.min(6, 2 + indentLevel), { className: classNameStr, "data-id": id, children: innerHeader });
++      } else if (isH1) {
+         headerBlock = /* @__PURE__ */ jsx32("h2", { className: classNameStr, "data-id": id, children: innerHeader });
+       } else if (isH2) {
+         headerBlock = /* @__PURE__ */ jsx32("h3", { className: classNameStr, "data-id": id, children: innerHeader });

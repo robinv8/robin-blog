@@ -1,32 +1,39 @@
-import type { Metadata } from "next";
+import { sectionMetadata } from "@/lib/metadata";
+import { albumTitle } from "@/content/pageTitles";
+import Link from "next/link";
+import { getAllPosts } from "@/lib/notion";
+import { WORKS } from "@/lib/projects";
 import SiteHeader from "../components/Header";
 import Footer from "../components/Footer";
-import { PageShell, PageHero } from "../components/Page";
+import { PageShell } from "../components/Page";
 import { T } from "../components/LangProvider";
-import { getAllPosts } from "@/lib/notion";
-import { formatDate } from "@/lib/date";
-import AlbumPreview from "./AlbumPreview";
+import Darkroom from "./Darkroom";
+import styles from "./Darkroom.module.css";
 
 export const revalidate = 300;
-export const metadata: Metadata = { title: "摄影", description: "Robin Ren 的相册。" };
+export const metadata = sectionMetadata("/photography", "用我做的「出片」冲洗出来的照片。按住看原片，松开看成片。");
 
 export default async function Photography() {
   const albums = await getAllPosts({ onlyPhotography: true });
+  const dipian = WORKS.find(work => work.id === "dipian");
   return (
     <PageShell>
       <SiteHeader />
-      <main>
-        <PageHero zh="摄影" en="Photography" />
-        <div className="space-y-16">
-          {albums?.length ? albums.map(album => (
-            <AlbumPreview
-              key={album.id}
-              href={`/photography/${encodeURIComponent(album.slug ?? album.id)}`}
-              title={album.title ?? ""}
-              date={formatDate(album.date)}
-              images={album.albumImages ?? (album.page_cover ? [album.page_cover] : [])}
-            />
-          )) : <p className="text-bl-muted"><T zh="暂时没有相册。" en="No albums yet." /></p>}
+      <main className={styles.page}>
+        <Darkroom />
+        <div className={styles.credits}>
+          <p>
+            <T zh="由我做的「" en="Developed with my app " />
+            <a href={dipian?.url ?? "/projects#dipian"} target="_blank" rel="noopener noreferrer">
+              <T zh={dipian?.zh ?? "出片"} en={dipian?.en ?? "Chupian"} />
+            </a>
+            <T zh="」冲洗而成。" en="." />
+          </p>
+          {albums?.map(album => (
+            <Link key={album.id} href={`/photography/${encodeURIComponent(album.slug ?? album.id)}`}>
+              <T {...albumTitle(album.title)} /> <span aria-hidden>→</span>
+            </Link>
+          ))}
         </div>
       </main>
       <Footer />

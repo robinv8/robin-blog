@@ -7,3 +7,6 @@ ignoredBuiltDependencies:
 
 onlyBuiltDependencies:
   - canvas
+
+patchedDependencies:
+  react-notion-x@7.10.0: patches/react-notion-x@7.10.0.patch

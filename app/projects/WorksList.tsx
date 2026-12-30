@@ -1,39 +1,55 @@
 "use client";
 
-import { SectionLabel } from "../components/Page";
+import Link from "next/link";
+import { WORK_KIND, WORKS, type Work } from "@/lib/projects";
 import { useLang } from "../components/LangProvider";
-import { WORKS, WORK_STATUS } from "@/lib/projects";
+import { Prints, Gazetteer } from "./Samples";
 import styles from "./Projects.module.css";
+
+const features = WORKS.filter(work => work.group === "feature");
+const picks = WORKS.filter(work => work.group !== "feature");
+
+function WorkTitle({ work }: { work: Work }) {
+  const { lang } = useLang();
+  return (
+    <a href={work.url} target="_blank" rel="noopener noreferrer">
+      {work[lang]}<span className={styles.arrow} aria-hidden>&nbsp;↗</span>
+    </a>
+  );
+}
 
 export default function WorksList() {
   const { lang } = useLang();
+  const en = lang === "en";
+
   return (
-    <section id="personal">
-      <SectionLabel zh="个人项目" en="Personal projects" />
+    <section id="personal" className={styles.personal}>
+      <h2 className="sr-only">{en ? "Personal projects" : "个人项目"}</h2>
       <ul className={styles.list}>
-        {WORKS.map((work) => {
-          const description = lang === "en" ? work.descEn : work.descZh;
-          const body = (
-            <>
-              <h3>
-                {work[lang]}
-                {work.aka && <span> · {work.aka}</span>}
-                {work.url && <span aria-hidden> ↗</span>}
-              </h3>
-              <p>{description}</p>
-              <span className={styles.status}>{WORK_STATUS[work.status][lang].toLowerCase()}</span>
-            </>
-          );
-          return (
-            <li key={work.id} id={work.id}>
-              {work.url ? (
-                <a href={work.url} target="_blank" rel="noopener noreferrer" className={styles.entry}>{body}</a>
-              ) : (
-                <div className={styles.entry}>{body}</div>
+        {features.map(work => (
+          <li key={work.id} id={work.id} className={styles.feature}>
+            <h3><WorkTitle work={work} /></h3>
+            <span className={styles.status}>{WORK_KIND[work.kind][lang]}</span>
+            <p>
+              {en ? work.descEn : work.descZh}
+              {work.id === "dipian" && (
+                <Link href="/photography" className={styles.roll}>
+                  {en ? "My prints" : "看照片"} <span aria-hidden>→</span>
+                </Link>
               )}
-            </li>
-          );
-        })}
+            </p>
+            {work.id === "dipian" && <Prints />}
+            {work.id === "jiuzhou" && <Gazetteer />}
+          </li>
+        ))}
+      </ul>
+      <ul className={styles.picks}>
+        {picks.map(work => (
+          <li key={work.id} id={work.id}>
+            <h3><WorkTitle work={work} /></h3>
+            <p>{en ? work.descEn : work.descZh}</p>
+          </li>
+        ))}
       </ul>
     </section>
   );

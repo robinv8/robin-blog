@@ -1,33 +1,54 @@
 import Link from "next/link";
 import { formatDate } from "@/lib/date";
+import { getTags } from "@/lib/tags";
 import type { Post } from "@/schema/post";
+import styles from "./PostList.module.css";
+
+function Match({ text, query }: { text: string; query: string }) {
+  if (!query) return text;
+  const index = text.toLowerCase().indexOf(query.toLowerCase());
+  if (index === -1) return text;
+  const end = index + query.length;
+  return <>{text.slice(0, index)}<mark>{text.slice(index, end)}</mark>{text.slice(end)}</>;
+}
 
 export default function PostRow({
   post,
   shortDate = false,
   showSummary = false,
+  showTags = false,
+  query = "",
 }: {
   post: Post;
   shortDate?: boolean;
   showSummary?: boolean;
+  showTags?: boolean;
+  query?: string;
 }) {
   const date = post.date ? formatDate(post.date) : "";
+  const tags = showTags ? getTags(post) : [];
   return (
-    <Link
-      href={`/posts/${encodeURIComponent(post.slug ?? post.id)}`}
-      className="flex items-baseline justify-between gap-4 py-[13px] text-base leading-[1.6] hover:text-bl-acc md:text-[17px]"
-    >
-      <span className="min-w-0 text-balance [overflow-wrap:anywhere]">
-        {post.title}
-        {showSummary && post.summary && (
-          <span className="mt-1 line-clamp-2 text-sm leading-relaxed text-pretty text-bl-muted">{post.summary}</span>
+    <div className={styles.row}>
+      <Link href={`/posts/${encodeURIComponent(post.slug ?? post.id)}`} className={styles.entry}>
+        <span className={styles.label}>
+          <span><Match text={post.title ?? ""} query={query} /></span>
+          {showSummary && post.summary && (
+            <span className={styles.excerpt}><Match text={post.summary} query={query} /></span>
+          )}
+        </span>
+        {date && (
+          <time dateTime={date}>{(shortDate ? date.slice(5) : date).replaceAll("-", ".")}</time>
         )}
-      </span>
-      {date && (
-        <time dateTime={date} className="shrink-0 text-[13px] text-bl-muted tabular-nums md:text-sm">
-          {(shortDate ? date.slice(5) : date).replaceAll("-", ".")}
-        </time>
+      </Link>
+      {tags.length > 0 && (
+        <div className={styles.topics}>
+          {tags.map(tag => (
+            <Link key={tag} href={`/tags/${encodeURIComponent(tag)}`}>
+              <Match text={tag} query={query} />
+            </Link>
+          ))}
+        </div>
       )}
-    </Link>
+    </div>
   );
 }

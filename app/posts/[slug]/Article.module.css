@@ -1,0 +1,81 @@
+.reader {
+  width: min(100%, 45rem);
+  margin-inline: auto;
+  padding-top: clamp(42px, 6vw, 90px);
+}
+.reader > * { min-width: 0; }
+.intro {
+  margin-bottom: clamp(24px, 3vw, 44px);
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: clamp(22px, 2.5vw, 32px);
+}
+.actions, .metadata, .byline, .topics {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 20px;
+  color: var(--quiet);
+  font-size: 14px;
+}
+.actions {
+  justify-content: space-between;
+  margin-bottom: clamp(24px, 3vw, 42px);
+}
+.actions > * { padding-block: 6px; }
+.actions button {
+  color: var(--accent);
+  text-underline-offset: 4px;
+}
+.actions button:hover { text-decoration: underline; }
+.intro h1 {
+  font: 600 clamp(30px, 4.2vw, 52px)/1.32 var(--serif);
+  letter-spacing: -.035em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.intro h1:lang(en) { font-weight: 400; line-height: 1.14; }
+.metadata { margin-top: 20px; gap: 4px 12px; font-variant-numeric: tabular-nums; }
+.metadata time { color: var(--accent); }
+.body article :global(.notion-h) { scroll-margin-top: 32px; }
+.body article:lang(en) :global(.notion) { line-height: 1.82; }
+.colophon { margin-top: 48px; }
+.topics { margin-bottom: 24px; overflow-wrap: anywhere; }
+.byline {
+  border-block: 1px solid var(--rule);
+  padding-block: 20px;
+}
+.byline a:first-child {
+  margin-right: auto;
+  color: var(--ink);
+  font: italic 24px/1.2 var(--serif);
+  letter-spacing: -.045em;
+}
+.byline a:first-child:hover { color: var(--accent); }
+.adjacent {
+  display: grid;
+  gap: 28px 42px;
+  margin-block: 40px;
+  font: 500 clamp(19px, 2vw, 22px)/1.5 var(--serif);
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+.adjacent span {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--quiet);
+  font: 14px/1.6 var(--font-sans);
+}
+.adjacent a:hover span { color: inherit; }
+@media (min-width: 620px) {
+  .adjacent { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .next { grid-column: 2; text-align: right; }
+}
+@media (min-width: 1024px) {
+  .withContents {
+    width: min(100%, 65rem);
+    display: grid;
+    grid-template-columns: minmax(0, 45rem) minmax(13rem, 1fr);
+    column-gap: clamp(40px, 6vw, 80px);
+  }
+  .withContents .body { grid-column: 1; }
+}

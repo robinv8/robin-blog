@@ -18,26 +18,35 @@
 }
 
 :root {
-  --paper: #faf9f5;
-  --ink: #24241f;
-  --body: #44443f;
-  --quiet: #716d65;
-  --rule: #e3e0d8;
-  --accent: #bd4d23;
-  --panel: #f3f1eb;
+  --paper: #f7f4eb;
+  --ink: #26231f;
+  --body: #474138;
+  --quiet: #74695e;
+  --accent: #b74113;
+  --rule: #dbd3c6;
+  --sun: #eab57d42;
+  --sky: #f4efdf;
+  --panel: #efeadf;
   --serif: var(--font-serif);
+  --column: min(87%, 1160px);
   color-scheme: light;
 }
 .dark {
-  --paper: #1b1c1a;
-  --ink: #f1eee5;
-  --body: #d1d0c8;
-  --quiet: #aaa89f;
-  --rule: #393934;
-  --accent: #f29163;
-  --panel: #252623;
+  --paper: #161716;
+  --ink: #fff5e4;
+  --body: #e1dcd3;
+  --quiet: #b3ab9e;
+  --accent: #ff8850;
+  --rule: #403c36;
+  --sun: #b96d3038;
+  --sky: #1d1e1d;
+  --panel: #232321;
   color-scheme: dark;
 }
+
+@media (max-width: 1100px) { :root { --column: 90%; } }
+@media (max-width: 780px) { :root { --column: min(88%, 630px); } }
+@media (max-width: 500px) { :root { --column: calc(100% - 44px); } }
 
 body { font-family: var(--font-sans); color: var(--ink); background: var(--paper); }
 ::selection { background: color-mix(in srgb, var(--accent) 22%, transparent); }
@@ -84,6 +93,13 @@ a, button, summary { transition: color 150ms; cursor: pointer; }
 .notion-content .notion-list li {
   color: var(--body);
 }
+.notion-content .notion-list {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.notion-content .notion-list li,
+.notion-content .notion-inline-code { overflow-wrap: anywhere; }
 
 .notion-content .notion-h {
   color: var(--ink);
@@ -246,12 +262,13 @@ a, button, summary { transition: color 150ms; cursor: pointer; }
 
 /* About: an editorial introduction followed by a small photographic notebook. */
 .about-content .notion-viewport + .notion-text {
-  max-width: 39rem;
+  max-width: 32em;
+  margin-top: 14px;
   padding: 0;
-  color: var(--ink);
-  font-size: clamp(1.1rem, 1.5vw, 1.35rem);
-  line-height: 2;
-  letter-spacing: 0.01em;
+  color: var(--body);
+  font-size: clamp(16px, 1.35vw, 18px);
+  line-height: 1.8;
+  text-wrap: pretty;
 }
 .about-content .notion-page > .notion-blank {
   display: none;

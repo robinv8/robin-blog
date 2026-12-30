@@ -4,8 +4,8 @@ export async function getPostBlocks(id: string) {
     try {
         const pageBlock = await notionGetPage(id);
         return normalizeRecordMap(pageBlock);
-    } catch (error: any) {
-        console.error(`Failed to get page blocks for ${id}:`, error.message);
+    } catch (error) {
+        console.error(`Failed to get page blocks for ${id}:`, error instanceof Error ? error.message : String(error));
         throw error;
     }
 }

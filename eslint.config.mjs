@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Independent legacy copy, also excluded by .gitignore.
+    "blog/**",
   ]),
 ]);
 

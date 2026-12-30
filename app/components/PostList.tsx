@@ -4,15 +4,15 @@ import type { Post } from "@/schema/post";
 import { postsForLang } from "@/lib/i18n";
 import { formatDate } from "@/lib/date";
 import { useLang } from "./LangProvider";
-import { SectionLabel } from "./Page";
 import PostRow from "./PostRow";
+import styles from "./PostList.module.css";
 
-function Rows({ posts, shortDate = false }: { posts: Post[]; shortDate?: boolean }) {
+function Rows({ posts, archive = false }: { posts: Post[]; archive?: boolean }) {
   return (
-    <ul className="pt-2.5">
+    <ul className={styles.rows}>
       {posts.map((post) => (
         <li key={post.id}>
-          <PostRow post={post} shortDate={shortDate} />
+          <PostRow post={post} shortDate={archive} showTags={archive} />
         </li>
       ))}
     </ul>
@@ -35,13 +35,21 @@ export default function PostList({ posts, byYear = false }: { posts: Post[]; byY
     if (!groups.has(year)) groups.set(year, []);
     groups.get(year)!.push(post);
   }
-
+  const en = lang === "en";
   return (
-    <div className="space-y-12 md:space-y-16">
+    <div className={styles.archive}>
+      <div className={styles.index}>
+        <span>{en ? `${list.length} ${list.length === 1 ? "post" : "posts"}` : `${list.length} 篇文章`}</span>
+        {groups.size > 1 && (
+          <nav className={styles.yearLinks} aria-label={en ? "Jump to year" : "按年份跳转"}>
+            {Array.from(groups.keys(), year => <a key={year} href={`#year-${year}`}>{year}</a>)}
+          </nav>
+        )}
+      </div>
       {[...groups].map(([year, yearPosts]) => (
-        <section key={year}>
-          <SectionLabel zh={year} en={year} />
-          <Rows posts={yearPosts} shortDate />
+        <section key={year} id={`year-${year}`} className={styles.group}>
+          <h2>{year}</h2>
+          <Rows posts={yearPosts} archive />
         </section>
       ))}
     </div>

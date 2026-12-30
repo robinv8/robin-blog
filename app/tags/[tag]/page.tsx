@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/metadata";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getAllPosts } from "@/lib/notion";
 import { getTags, getAllTagsFromPosts } from "@/lib/tags";
-import { Post } from "@/schema/post";
+import type { Post } from "@/schema/post";
 import SiteHeader from "../../components/Header";
 import Footer from "../../components/Footer";
 import { T } from "../../components/LangProvider";
@@ -26,10 +27,7 @@ function decodeTag(raw: string): string {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { tag: rawTag } = await params;
   const tag = decodeTag(rawTag);
-  return {
-    title: `#${tag}`,
-    description: `标签「${tag}」下的所有文章`,
-  };
+  return pageMetadata(`/tags/${encodeURIComponent(tag)}`, `#${tag}`, `标签「${tag}」下的所有文章。`);
 }
 
 export async function generateStaticParams() {
@@ -47,7 +45,6 @@ export default async function TagPage({ params }: Props) {
   if (taggedPosts.length === 0) {
     notFound();
   }
-  const count = new Set(taggedPosts.map((p) => p.slug ?? p.id)).size;
 
   return (
     <PageShell>
@@ -57,17 +54,12 @@ export default async function TagPage({ params }: Props) {
           zh={tag}
           en={tag}
           aside={
-            <div className="flex items-baseline gap-5 text-sm text-bl-muted">
-              <T zh={`${count} 篇文章`} en={`${count} ${count === 1 ? "post" : "posts"}`} />
-              <Link href="/tags" className="text-bl-soft hover:text-bl-acc">
-                <span aria-hidden>←</span> <T zh="全部标签" en="All tags" />
-              </Link>
-            </div>
+            <Link href="/tags" className="text-sm text-bl-muted hover:text-bl-acc">
+              <span aria-hidden>←</span> <T zh="全部标签" en="All tags" />
+            </Link>
           }
         />
-        <div className="border-t border-bl-line">
-          <PostList posts={taggedPosts} />
-        </div>
+        <PostList posts={taggedPosts} byYear />
       </main>
       <Footer />
     </PageShell>

@@ -1,44 +1,28 @@
-import { prints } from '@/content/photography';
+import { roll } from '@/content/prints';
 import { formatDate } from '@/lib/date';
 import { type Lang, postsForLang } from '@/lib/i18n';
 import { getAllPosts } from '@/lib/notion';
-import type { Post } from '@/schema/post';
-import HomeClient, { type Photo } from './components/HomeClient';
+import { pageMetadata } from '@/lib/metadata';
+import { siteConfig } from '@/site.config';
+import HomeClient from './components/HomeClient';
 
 export const revalidate = 300;
-
-function homePhotos(albums: Post[]) {
-  const photos: Photo[] = [];
-  // Show each album's cover first, then fill spare slots in album order.
-  for (let index = 0; index < 3; index++) {
-    for (const album of albums) {
-      const src = index === 0 ? album.page_cover : album.albumImages?.[index];
-      if (!src || !album.slug || !album.title || photos.some((photo) => photo.src === src)) continue;
-      const print = prints.find(({ file }) => src.includes(file));
-      const alt = print?.alt ?? { zh: album.title, en: album.title };
-      photos.push({ src, href: `/photography/${encodeURIComponent(album.slug)}`, alt });
-      if (photos.length === 3) return photos;
-    }
-  }
-  return photos;
-}
+export const metadata = {
+  ...pageMetadata('/', siteConfig.title, siteConfig.description, '/weekend-couple.webp'),
+  title: { absolute: siteConfig.title },
+};
 
 export default async function Home() {
-  const [articles, photography] = await Promise.all([
-    getAllPosts({ onlyPost: true }),
-    getAllPosts({ onlyPhotography: true }),
-  ]);
+  const articles = await getAllPosts({ onlyPost: true });
 
-  const recent = (lang: Lang) => postsForLang(articles ?? [], lang).slice(0, 5).map(post => ({
+  const recent = (lang: Lang) => postsForLang(articles ?? [], lang).slice(0, 5).map((post, index) => ({
     href: `/posts/${encodeURIComponent(post.slug ?? post.id)}`,
     title: post.title ?? '',
     date: formatDate(post.date),
+    summary: index === 0 ? post.summary : undefined,
   }));
   const posts = { zh: recent('zh'), en: recent('en') };
-  const photos = homePhotos(photography ?? []);
-  // Open the stack on the orange footbridge while it's in the latest album.
-  const cover = photos.findIndex(photo => photo.src.includes(prints[0].file));
-  if (cover > 0) photos.push(...photos.splice(0, cover));
+  const photos = roll.slice(0, 3).map(({ developed, alt }) => ({ developed, alt }));
 
   return <HomeClient posts={posts} photos={photos} />;
 }

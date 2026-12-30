@@ -2,6 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect } from "react";
+import { pageTitles } from "@/content/pageTitles";
+import type { Bi } from "@/content/profile";
 import { useLang } from "./LangProvider";
 import Toggles from "./Toggles";
 import styles from "./Site.module.css";
@@ -9,18 +12,23 @@ import styles from "./Site.module.css";
 const sections = [
   { href: "/posts", zh: "写作", en: "Writing" },
   { href: "/projects", zh: "作品", en: "Work" },
-  { href: "/photography", zh: "摄影", en: "Photos" },
   { href: "/about", zh: "关于", en: "About" },
 ];
 
-export default function SiteHeader() {
+export default function SiteHeader({ title }: { title?: Bi | string }) {
   const { lang } = useLang();
   const en = lang === "en";
   const path = usePathname();
   const section = path.split("/")[1];
   const active = section === "tags" ? "/posts" : `/${section}`;
+  const page = title ?? (Object.hasOwn(pageTitles, path) ? pageTitles[path as keyof typeof pageTitles] : undefined);
+  const label = typeof page === "string" ? page : page?.[lang];
+  // The language switch doesn't navigate, so Next's static metadata stays in Chinese.
+  useEffect(() => {
+    if (label) document.title = `${label} | Robin Ren`;
+  }, [label]);
   return (
-    <header className={styles.header}>
+    <header className={styles.header} id="top">
       <Link className={styles.mark} href="/" aria-label={en ? "Robin Ren, home" : "Robin Ren 首页"}>
         R<span>.</span>
       </Link>

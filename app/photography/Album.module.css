@@ -1,24 +1,58 @@
-.album { display: block; }
-.sheet {
-  display: grid;
-  gap: clamp(6px, 1.3vw, 16px);
-  grid-template-columns: 1.1fr 1fr;
-  grid-template-rows: repeat(2, minmax(0, 1fr));
-  aspect-ratio: 1.4;
+.frames li + li { margin-top: clamp(48px, 7.5vw, 108px); }
+.frames button {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: auto;
+  cursor: zoom-in;
+  scroll-margin-block: 48px;
 }
-.sheet img { width: 100%; height: 100%; object-fit: cover; min-height: 0; }
-.sheet img:first-child { grid-row: 1 / -1; }
-.sheet[data-count="2"] { grid-template-rows: 1fr; aspect-ratio: 1.8; }
-.sheet[data-count="1"] { display: block; aspect-ratio: auto; }
-.sheet[data-count="1"] img { max-height: 65vh; object-fit: contain; object-position: left; }
-.caption { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
-.sheet + .caption { margin-top: 20px; }
-.caption h2 { font: 600 clamp(20px, 3vw, 24px)/1.4 var(--serif); }
-.caption span, .caption time { font: 14px var(--font-sans); color: var(--quiet); }
-.caption span { margin-left: 6px; }
-.caption time { white-space: nowrap; font-variant-numeric: tabular-nums; }
-.album:hover .caption span { color: var(--accent); }
-
+.frames button:is(:target, :focus) .caption,
+.frames button:is(:target, :focus) .caption span:last-child { color: var(--accent); }
+/* Reserve the album's full height before Notion images arrive so a deep
+   link to the bridge won't be pushed below the viewport on mobile. */
+.frames[data-triptych=true] button, .frames[data-triptych=true] img { width: 100%; }
+@media (min-width: 800px) {
+  .frames[data-triptych=true] { display: flex; gap: clamp(16px, 2vw, 30px); }
+  .frames[data-triptych=true] li { flex-basis: 0; min-width: 0; margin: 0; }
+  .frames[data-triptych=true] img { max-height: none; }
+  .frames[data-triptych=true] .caption { font-size: clamp(16px, 1.45vw, 20px); gap: 10px; }
+}
+.frames img {
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  max-height: 73svh;
+  margin-inline: auto;
+  background-color: var(--panel);
+  object-fit: contain;
+}
+.caption {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-top: 14px;
+  font: 500 clamp(17px, 2vw, 22px)/1.5 var(--serif);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.caption span:first-child {
+  color: var(--accent);
+  font: 14px var(--font-sans);
+  font-variant-numeric: tabular-nums;
+}
+.caption span:last-child { margin-left: auto; color: var(--quiet); }
+.frames button:hover .caption span:last-child { color: var(--accent); }
+.back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 32px;
+  color: var(--quiet);
+  font-size: 14px;
+}
+.browse { margin-bottom: 24px; font-size: 15px; }
+.browse span { color: var(--accent); }
 .detail :global(.notion-page) > :global(.notion-asset-wrapper-image) {
   margin: 0 auto clamp(28px, 5vw, 60px);
 }

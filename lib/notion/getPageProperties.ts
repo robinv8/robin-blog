@@ -1,9 +1,27 @@
+import type { Block, Collection, FormattedDate, PropertyMap, RecordValues, User } from 'notion-types';
 import { getTextContent, getDateValue } from 'notion-utils';
 import { createNotionApi } from './api';
-import { siteConfig } from '@/site.config';
+
+type PageProperties = {
+    id: string;
+    date?: Partial<FormattedDate>;
+    [key: string]: unknown;
+};
+
+type GetPageProperties = (
+    id: string,
+    block: Record<string, { value: Block }>,
+    schema: Collection['schema'] | undefined,
+    authToken?: string
+) => Promise<PageProperties | null>;
+
+// getUsers may include this map alongside the SDK's declared results.
+type UserResponse = RecordValues<User> & {
+    recordMapWithRoles?: { notion_user?: Record<string, { value?: User }> };
+};
 
 // Simple implementation of mapImageUrl if import fails
-const mapImageUrl = (url: string, block: any) => {
+const mapImageUrl = (url: string) => {
     if (!url) {
         return null;
     }
@@ -19,26 +37,23 @@ const mapImageUrl = (url: string, block: any) => {
     return url;
 };
 
-export default async function getPageProperties(
-    id: string,
-    block: any,
-    schema: any,
-    authToken?: string
-) {
+const getPageProperties: GetPageProperties = async (id, block, schema) => {
+    const page = block?.[id]?.value;
+    if (!schema || !page) return null;
     const api = createNotionApi();
-    const rawProperties = Object.entries(block?.[id]?.value?.properties || []);
+    const rawProperties = Object.entries<PropertyMap[string]>(page.properties ?? {});
     const excludeProperties = ['date', 'select', 'multi_select', 'person'];
-    const properties: any = {};
+    const properties: PageProperties = { id };
 
     for (let i = 0; i < rawProperties.length; i++) {
-        const [key, val] = rawProperties[i] as [string, any];
-        properties.id = id;
+        const [key, val] = rawProperties[i];
         if (schema[key]?.type && !excludeProperties.includes(schema[key].type)) {
             properties[schema[key].name] = getTextContent(val);
         } else {
             switch (schema[key]?.type) {
                 case 'date': {
-                    const dateProperty: any = getDateValue(val);
+                    const dateProperty: Partial<FormattedDate> | null = getDateValue(val);
+                    if (!dateProperty) break;
                     delete dateProperty.type;
                     properties[schema[key].name] = dateProperty;
                     break;
@@ -55,10 +70,9 @@ export default async function getPageProperties(
                     const rawUsers = val.flat();
                     const users = [];
                     for (let i = 0; i < rawUsers.length; i++) {
-                        if (rawUsers[i][0][1]) {
-                            const userId = rawUsers[i][0];
-                            const res = await api.getUsers(userId);
-                            // @ts-ignore
+                        const userId = rawUsers[i]?.[0];
+                        if (Array.isArray(userId) && userId[0] === 'u' && userId[1]) {
+                            const res: UserResponse = await api.getUsers(userId);
                             const resValue = res?.recordMapWithRoles?.notion_user?.[userId[1]]?.value;
                             const user = {
                                 id: resValue?.id,
@@ -79,19 +93,20 @@ export default async function getPageProperties(
     }
 
     // Get the cover image from the block
-    function getPostCover(id: string, block: any) {
-        const pageCover = block[id].value?.format?.page_cover;
+    function getPostCover(pageCover?: string) {
         if (pageCover && pageCover.startsWith('/')) {
             return 'https://www.notion.so' + pageCover;
         } else if (pageCover && pageCover.startsWith('http')) {
-            return mapImageUrl(pageCover, block[id].value);
+            return mapImageUrl(pageCover);
         } else {
             // Default cover is currently undefined in siteConfig type but optional
             return null;
         }
     }
 
-    properties.page_cover = getPostCover(id, block);
+    properties.page_cover = getPostCover(page.format?.page_cover);
     delete properties.content;
     return properties;
-}
+};
+
+export default getPageProperties;

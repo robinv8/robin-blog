@@ -5,8 +5,8 @@ export const dynamic = 'force-static';
 export const revalidate = 3600;
 
 export async function GET() {
-    const posts = (await getAllPosts({ onlyPost: true })) || [];
-    const xml = generateRss(posts.slice(0, 10));
+    const posts = (await getAllPosts({ onlyPost: true })) ?? [];
+    const xml = generateRss(posts, 10);
 
     return new Response(xml, {
         headers: {

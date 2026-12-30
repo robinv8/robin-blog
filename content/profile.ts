@@ -59,8 +59,8 @@ export const works: Work[] = [
     org: { zh: "开源 · Apache-2.0", en: "Open source · Apache-2.0" },
     status: { zh: "v0.3.0", en: "v0.3.0" },
     desc: {
-      zh: "每次给编程助手开个新会话，都得再讲一遍项目里做过的决定。我把这些决定写进仓库里的 Markdown 文件，让助手换个会话也能接着用。",
-      en: "I kept explaining the same project decisions each time I started a new coding session. With brain.md I can keep those decisions in Markdown, right beside the code.",
+      zh: "我把项目决策写进代码仓库里的 Markdown 文件。编程助手开了新会话，读一遍就能接着做。我主导了这套规范和命令行工具的开发。",
+      en: "I keep project decisions in Markdown alongside the code so coding assistants can pick up where they left off. I led development of the spec and command-line tool.",
     },
     stats: [
       { value: "550+★", label: { zh: "stars", en: "stars" } },
@@ -97,8 +97,8 @@ export const works: Work[] = [
     org: { zh: "Apache · 创始工程师 / PMC", en: "Apache · Founding Eng. / PMC" },
     status: { zh: "顶级项目", en: "top-level project" },
     desc: {
-      zh: "在思否时，我们做了一套开源问答系统。我从第一天就参与了 Answer 的开发，主要负责前端和插件系统。后来它成了 Apache 的顶级项目。",
-      en: "At SegmentFault we built an open-source Q&A platform. I worked on the frontend and plugin system from day one, all the way to Answer becoming an Apache top-level project.",
+      zh: "我和思否的同事一起做了这套开源问答系统。我维护前端，也主导了插件系统的开发，让社区可以自行扩展编辑器。",
+      en: "My colleagues at SegmentFault and I built this open-source Q&A platform. I maintained the frontend and led work on the plugin system so communities could extend the editor.",
     },
     stats: [
       { value: "15.7k★", label: { zh: "stars", en: "stars" } },
@@ -141,8 +141,8 @@ export const works: Work[] = [
     org: { zh: "SegmentFault · 前端架构师", en: "SegmentFault · Frontend Architect" },
     status: { zh: "已上线", en: "in production" },
     desc: {
-      zh: "思否主站原来用 PHP 模板渲染。我带着一个两三人的前端小组，一页一页把它换成 Next.js。迁移期间，新旧页面一直同时在线。",
-      en: "I led a team of two to three engineers moving SegmentFault from PHP templates to Next.js. We switched one route at a time so the old and new pages could run side by side.",
+      zh: "我带着两三人的前端小组，把思否主站从 PHP 模板逐页迁到 Next.js。新旧页面同时在线，社区全程没停过。",
+      en: "I led a small frontend team moving SegmentFault from PHP templates to Next.js, one page at a time. We ran old and new pages side by side to keep the community online.",
     },
     stats: [
       { value: "2–3", label: { zh: "人", en: "engineers" } },
@@ -189,24 +189,24 @@ export const career: Role[] = [
     project: "brain-md",
     period: { zh: "2026.03 — 至今", en: "2026.03 — now" },
     title: { zh: "MindFly Lab · Founding Engineer", en: "MindFly Lab · Founding Engineer" },
-    note: { zh: "从零打造 MindMux 与 brain.md", en: "Building MindMux and brain.md from scratch" },
+    note: { zh: "在做 MindMux 和开源的 brain.md。", en: "Building MindMux and its open source companion, brain.md." },
     current: true,
   },
   {
     project: "apache-answer",
     period: { zh: "2022.10 — 至今", en: "2022.10 — now" },
     title: { zh: "Apache Answer · 创始工程师 / PMC", en: "Apache Answer · Founding Engineer / PMC" },
-    note: { zh: "前端核心维护，插件系统；2024 年成为 PMC 成员", en: "Core frontend maintainer, plugin system; PMC member since 2024" },
+    note: { zh: "维护前端和插件系统，2024 年加入项目管理委员会。", en: "Maintaining the frontend and plugins. I joined the PMC in 2024." },
   },
   {
     project: "segmentfault-nextjs",
     period: { zh: "2020.06 — 2026.02", en: "2020.06 — 2026.02" },
     title: { zh: "SegmentFault 思否 · 前端架构师", en: "SegmentFault · Frontend Architect" },
-    note: { zh: "主站迁移 Next.js，前端架构与工程化", en: "Main site migration to Next.js, frontend architecture and tooling" },
+    note: { zh: "带着两三个人，把主站从 PHP 模板逐页迁到 Next.js。", en: "Led a small team moving the site from PHP templates to Next.js, one page at a time." },
   },
   {
     period: { zh: "2014 — 2020", en: "2014 — 2020" },
     title: { zh: "更早 · 电商与创业公司", en: "Earlier · e-commerce & startups" },
-    note: { zh: "前端与跨端 App；三个月自学 React Native 上线双端", en: "Web and cross-platform apps; learned React Native in three months and shipped iOS + Android" },
+    note: { zh: "花了三个月自学 React Native，把应用发到了 iOS 和安卓。", en: "I taught myself React Native in three months and shipped an app on iOS and Android." },
   },
 ];

@@ -12,8 +12,11 @@ export default function Footer() {
   return (
     <footer className={styles.footer}>
       <div>
-        <span>© {new Date().getFullYear()} Robin Ren</span>
+        <a href="#top" className={styles.backTop} aria-label={en ? "Back to top" : "回到顶部"}>
+          © {new Date().getFullYear()} Robin Ren <span aria-hidden>↑</span>
+        </a>
         <nav aria-label={en ? "Elsewhere" : "更多"}>
+          <Link href="/tags" aria-current={path === "/tags" ? "page" : undefined}>{en ? "Tags" : "标签"}</Link>
           <Link href="/books" aria-current={path === "/books" ? "page" : undefined}>{en ? "Books" : "书架"}</Link>
           <Link href="/friends" aria-current={path === "/friends" ? "page" : undefined}>{en ? "Friends" : "友链"}</Link>
           <Link href="/feed" prefetch={false}>RSS</Link>

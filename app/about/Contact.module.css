@@ -1,0 +1,47 @@
+.contact, .email, .social, .contact a {
+  display: flex;
+  align-items: center;
+}
+
+.contact, .social {
+  flex-wrap: wrap;
+  gap: 0 20px;
+}
+
+.contact {
+  color: var(--body);
+  font: 15px/1.4 var(--font-sans);
+}
+
+.contact a {
+  min-height: 44px;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.email { position: relative; }
+.email a, .check, .social span { color: var(--accent); }
+.email a { user-select: all; text-underline-offset: 4px; }
+.email a:hover { text-decoration: underline; }
+.email button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 44px;
+  color: var(--quiet);
+}
+.email button:is(:hover, :focus-visible) { color: var(--accent); }
+.feedback {
+  position: absolute;
+  right: 0;
+  top: calc(100% - 10px);
+  color: var(--body);
+  font-size: 12px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+@media (max-width: 860px) {
+  .contact { font-size: 14px; column-gap: 12px; }
+  .email button { width: 44px; }
+}

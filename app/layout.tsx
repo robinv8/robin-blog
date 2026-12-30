@@ -7,23 +7,15 @@ import { LangProvider } from "./components/LangProvider";
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.link),
   title: {
-    default: "Robin Ren",
-    template: "%s | Robin Ren",
+    default: siteConfig.title,
+    template: `%s | ${siteConfig.title}`,
   },
-  description: "我是 Robin，住在杭州。这里有我写的文章、做过的项目和拍的照片。",
+  description: siteConfig.description,
   keywords: siteConfig.keywords,
   alternates: {
     types: {
       "application/rss+xml": `${siteConfig.link}/feed`,
     },
-  },
-  openGraph: {
-    title: "Robin Ren",
-    description: "我是 Robin，住在杭州。这里有我写的文章、做过的项目和拍的照片。",
-    url: siteConfig.link,
-    siteName: siteConfig.title,
-    locale: siteConfig.language,
-    type: "website",
   },
 };
 

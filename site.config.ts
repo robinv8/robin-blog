@@ -1,8 +1,8 @@
 export const siteConfig = {
-    title: 'Robin Blog',
+    title: 'Robin Ren',
     author: 'Robin',
     email: 'hello@robinren.me',
-    description: 'Recording life and growth',
+    description: '我是 Robin，住在杭州。这里有我写的文章、做过的项目和拍的照片。',
     language: 'zh-CN',
     link: 'https://robinren.me',
     notionPageId: process.env.NOTION_PAGE_ID || '067dd719a912471ea9a3ac10710e7fdf', // Default to the demo ID if env is missing

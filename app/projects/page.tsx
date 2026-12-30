@@ -1,33 +1,44 @@
-import type { Metadata } from "next";
+import { sectionMetadata } from "@/lib/metadata";
+import { findBridgePhoto } from "@/content/photography";
+import { getAllPosts } from "@/lib/notion";
 import SiteHeader from "../components/Header";
 import Footer from "../components/Footer";
 import { T } from "../components/LangProvider";
-import { PageShell, PageHero } from "../components/Page";
+import { PageShell } from "../components/Page";
 import WorkCases from "../components/WorkCases";
+import Workshop from "./Workshop";
 import WorksList from "./WorksList";
 import styles from "./Projects.module.css";
 
-export const metadata: Metadata = {
-  title: "作品",
-  description: "我参与的开源项目 brain.md 和 Apache Answer，思否主站的迁移经历，还有自己做的工具和写的方志。",
-};
+export const revalidate = 300;
+export const metadata = sectionMetadata("/projects", "我做的出片、九州志、小通话、WebShift 和 X History，动手做过的小实验，还有我参与的 brain.md、Apache Answer 和思否。");
 
-export default function ProjectsPage() {
+export default async function ProjectsPage() {
+  const albums = await getAllPosts({ onlyPhotography: true });
+  const bridge = findBridgePhoto(albums);
+
   return (
     <PageShell>
       <SiteHeader />
       <main className={styles.work}>
-        <PageHero
-          zh="作品"
-          en="Work"
-          aside={
-            <a href="#personal" className="py-1">
-              <T zh="个人项目" en="Personal projects" /> <span aria-hidden>↓</span>
-            </a>
-          }
-        />
-        <WorkCases />
+        <div className={styles.intro}>
+          <div className={styles.title}>
+            <h1><T zh="作品" en="Work" /></h1>
+            <p>
+              <T
+                zh="最近在玩 3D 打印，想把照片里的桥做成一只桌钟。"
+                en="I’m trying to 3D print the bridge in my photo and turn it into a desk clock."
+              />
+            </p>
+            <div className={styles.index}>
+              <a href="#personal"><T zh="个人项目" en="Personal projects" /> <span aria-hidden>↓</span></a>
+              <a href="#cases"><T zh="工作与开源" en="Work & open source" /> <span aria-hidden>↓</span></a>
+            </div>
+          </div>
+          <Workshop bridge={bridge} />
+        </div>
         <WorksList />
+        <WorkCases />
       </main>
       <Footer />
     </PageShell>

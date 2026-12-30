@@ -31,17 +31,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return { title: "Post not found" };
   }
 
-  const url = `${siteConfig.link}/posts/${post.slug}`;
+  const url = `${siteConfig.link}/posts/${encodeURIComponent(slug)}`;
   const images = post.page_cover ? [post.page_cover] : undefined;
 
   return {
     title: post.title,
     description: post.summary,
-    alternates: { canonical: url },
+    alternates: { canonical: url, types: { "application/rss+xml": "/feed" } },
     openGraph: {
       title: post.title,
       description: post.summary,
       url,
+      siteName: siteConfig.title,
+      locale: getPostLang(post) === "en" ? "en_US" : "zh_CN",
       type: "article",
       publishedTime: new Date(post.date).toISOString(),
       images,

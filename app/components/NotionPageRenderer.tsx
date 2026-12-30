@@ -41,6 +41,8 @@ export function NotionPageRenderer({ recordMap }: { recordMap: ExtendedRecordMap
     const { resolvedTheme } = useTheme();
     const mounted = useSyncExternalStore(noopSubscribe, () => true, () => false);
 
+    // The pnpm patch keeps embedded pages inside our main landmark and
+    // uses Notion's outline depth for headings beneath the page title.
     return (
         <NotionRenderer
             recordMap={recordMap}

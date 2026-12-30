@@ -99,7 +99,7 @@ async function fetchAllPosts(): Promise<Post[]> {
         const block = response.block;
         const schema = collection?.schema;
 
-        const rawMetadata = block[id].value;
+        const rawMetadata = block[id]?.value;
 
         // Check Type
         if (
@@ -114,17 +114,15 @@ async function fetchAllPosts(): Promise<Post[]> {
             const data: Post[] = [];
             for (let i = 0; i < pageIds.length; i++) {
                 const id = pageIds[i];
-                const properties = (await getPageProperties(id, block, schema)) || null;
+                const raw = await getPageProperties(id, block, schema);
 
-                if (properties) {
-                    // Add fullwidth to properties
-                    properties.fullWidth = block[id].value?.format?.page_full_width ?? false;
-                    // Convert date (with timezone) to unix milliseconds timestamp
-                    properties.date = (
-                        properties.date?.start_date
-                            ? dayjs.tz(properties.date?.start_date)
-                            : dayjs(block[id].value?.created_time)
-                    ).valueOf();
+                if (raw) {
+                    const page = block[id].value;
+                    const properties: Post = {
+                        ...raw,
+                        fullWidth: page.format?.page_full_width ?? false,
+                        date: (raw.date?.start_date ? dayjs.tz(raw.date.start_date) : dayjs(page.created_time)).valueOf(),
+                    };
 
                     // Generate slug from title if slug is missing
                     if (!properties.slug) {

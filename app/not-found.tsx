@@ -4,6 +4,7 @@ import SiteHeader from "./components/Header";
 import Footer from "./components/Footer";
 import { PageShell } from "./components/Page";
 import { T } from "./components/LangProvider";
+import { digits } from "./components/weekendDisplay";
 
 export const metadata: Metadata = { title: "404" };
 
@@ -12,7 +13,15 @@ export default function NotFound() {
     <PageShell>
       <SiteHeader />
       <main className="flex flex-1 flex-col justify-center py-20">
-        <p className="mb-4 font-serif text-2xl text-bl-acc">404</p>
+        <svg width="180" viewBox="0 0 25 10" className="mb-8 text-bl-acc" role="img" aria-label="404">
+          {[4, 0, 4].map((digit, i) => (
+            <g key={i} transform={`translate(${i * 9} 0)`}>
+              {digits[digit].map((row, y) => [...row].map((bit, x) => bit === "1" && (
+                <circle key={`${x}-${y}`} cx={x + .5} cy={y + .5} r=".41" fill="currentColor" />
+              )))}
+            </g>
+          ))}
+        </svg>
         <h1 className="font-serif text-4xl leading-tight sm:text-5xl">
           <T zh="找不到这一页" en="Page not found" />
         </h1>

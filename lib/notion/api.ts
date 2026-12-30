@@ -1,4 +1,5 @@
 import { NotionAPI } from 'notion-client';
+import type { Block, Collection, ExtendedRecordMap, NotionMap, NotionMapBox, Role } from 'notion-types';
 import { siteConfig } from '@/site.config';
 
 /**
@@ -111,30 +112,31 @@ export async function notionGetPage(pageId: string) {
  * 而旧代码与 react-notion-x 期望标准结构 { role, value: Block }。
  * 这里统一拍平成标准结构。
  */
-function normalizeEntry(entry: any, marker: 'type' | 'schema') {
+type Entry<T> = { role: Role; value: T };
+
+function isNested<T extends Block | Collection>(
+    entry: NotionMapBox<T>,
+    marker: 'type' | 'schema'
+): entry is Entry<Entry<T>> {
     const inner = entry?.value;
-    if (inner && inner[marker] === undefined && inner.value && inner.value[marker] !== undefined) {
-        return { role: inner.role ?? entry?.role ?? 'reader', value: inner.value };
-    }
-    return entry;
+    return !!(inner && !(marker in inner) && 'value' in inner && inner.value && marker in inner.value);
 }
 
-export function normalizeRecordMap(recordMap: any): any {
-    if (!recordMap) return recordMap;
-    const normalized = { ...recordMap };
-    if (recordMap.block) {
-        const block: any = {};
-        for (const [k, v] of Object.entries(recordMap.block)) {
-            block[k] = normalizeEntry(v, 'type');
-        }
-        normalized.block = block;
-    }
-    if (recordMap.collection) {
-        const collection: any = {};
-        for (const [k, v] of Object.entries(recordMap.collection)) {
-            collection[k] = normalizeEntry(v, 'schema');
-        }
-        normalized.collection = collection;
+function normalizeEntries<T extends Block | Collection>(entries: NotionMap<T>, marker: 'type' | 'schema') {
+    const normalized: Record<string, Entry<T>> = {};
+    for (const [key, entry] of Object.entries(entries ?? {})) {
+        normalized[key] = isNested(entry, marker)
+            ? { role: entry.value.role ?? entry.role ?? 'reader', value: entry.value.value }
+            : entry;
     }
     return normalized;
+}
+
+export function normalizeRecordMap(recordMap: ExtendedRecordMap) {
+    if (!recordMap) return recordMap;
+    return {
+        ...recordMap,
+        block: normalizeEntries(recordMap.block, 'type'),
+        collection: normalizeEntries(recordMap.collection, 'schema'),
+    };
 }

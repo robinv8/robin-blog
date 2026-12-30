@@ -1,79 +1,71 @@
-export type WorkStatus = "live-charging" | "live" | "writing" | "shipped-quiet" | "local";
+export const WORK_KIND = {
+  photo: { zh: "摄影", en: "Photography" },
+  writing: { zh: "在写", en: "In progress" },
+  android: { zh: "Android", en: "Android" },
+  extension: { zh: "浏览器扩展", en: "Extension" },
+  web: { zh: "网页工具", en: "Web app" },
+};
 
 export type Work = {
   id: string;
+  group: "feature" | "everyday" | "dev";
   zh: string;
   en: string;
-  /** Optional mono tag shown in both languages, e.g. a short alias */
-  aka?: string;
-  url?: string;
+  url: `https://${string}`;
   descZh: string;
   descEn: string;
-  status: WorkStatus;
+  kind: keyof typeof WORK_KIND;
 };
 
-export const WORK_STATUS: Record<WorkStatus, { zh: string; en: string }> = {
-  "live-charging": { zh: "在线 · 收费", en: "LIVE · CHARGING" },
-  live: { zh: "在线", en: "LIVE" },
-  writing: { zh: "在写", en: "WRITING" },
-  "shipped-quiet": { zh: "已上线 · 安静", en: "SHIPPED · QUIET" },
-  local: { zh: "本地", en: "LOCAL" },
-};
-
-/** Current public works. */
 export const WORKS: Work[] = [
   {
     id: "dipian",
-    zh: "底片",
-    en: "DIPIAN",
-    url: "https://dipian.robinren.me",
-    descZh: "给拍好的照片换个构图。",
-    descEn: "Reframe a photo after taking it.",
-    status: "live-charging",
-  },
-  {
-    id: "aura",
-    zh: "Aura",
-    en: "Aura",
-    url: "https://aura.robinren.me",
-    descZh: "每天整理一份阅读简报。",
-    descEn: "A daily reading digest.",
-    status: "live",
+    group: "feature",
+    zh: "出片",
+    en: "Chupian",
+    url: "https://chupian.robinren.me",
+    descZh: "竖着拍的桥，横着看会怎么样？",
+    descEn: "What if I’d turned the camera sideways?",
+    kind: "photo",
   },
   {
     id: "jiuzhou",
+    group: "feature",
     zh: "九州志",
-    en: "JIUZHOU",
+    en: "Jiuzhou",
     url: "https://jiuzhou.world",
-    descZh: "写地方志，从杭州临安写起。",
+    descZh: "从杭州临安写起的一部地方志。",
     descEn: "A local gazetteer starting in Lin’an, Hangzhou.",
-    status: "writing",
+    kind: "writing",
   },
   {
-    id: "huixin",
-    zh: "会心",
-    en: "HUIXIN",
-    url: "https://huixin.robinren.me",
-    descZh: "想不好怎么回微信时，看看有哪些回法。",
-    descEn: "Suggestions for replying to a WeChat message.",
-    status: "shipped-quiet",
+    id: "xiaotonghua",
+    group: "everyday",
+    zh: "小通话",
+    en: "Xiaotonghua",
+    url: "https://xiaotonghua.robinren.me/",
+    descZh: "让孩子和 AI 朋友小安打电话、聊聊天。",
+    descEn: "Kids can call or text Xiao’an, an AI friend.",
+    kind: "android",
   },
   {
-    id: "md-converter",
-    zh: "md-converter",
-    en: "md-converter",
-    url: "https://md.robinren.me",
-    descZh: "把大文件和扫描件转成 Markdown。",
-    descEn: "Convert large documents and scans to Markdown.",
-    status: "live",
+    id: "x-history",
+    group: "everyday",
+    zh: "X History",
+    en: "X History",
+    url: "https://x-history.robinren.me/",
+    descZh: "找回在 X 上看过却忘了收藏的帖子。",
+    descEn: "Find posts I forgot to bookmark on X.",
+    kind: "extension",
   },
   {
-    id: "project-prompt",
-    zh: "Project Prompt",
-    en: "Project Prompt",
-    url: "https://project-prompt.com",
-    descZh: "把想法写成编程助手能执行的任务。",
-    descEn: "Turn an idea into a task for a coding agent.",
-    status: "live",
+    id: "webshift",
+    group: "dev",
+    zh: "WebShift",
+    en: "WebShift",
+    url: "https://webshift.app/",
+    descZh: "用一句话或一个旧网址搭个新网站。",
+    descEn: "Build a site from a sentence or an existing URL.",
+    kind: "web",
   },
 ];

@@ -1,0 +1,84 @@
+.figure {
+  position: relative;
+  container-type: inline-size;
+  width: 100%;
+  --caption: clamp(12px, 1.05vw, 14px);
+}
+.model {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  isolation: isolate;
+  pointer-events: none;
+}
+.model img { display: block; width: 100%; height: auto; }
+.model::before, .model::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  background: #3a251e;
+}
+.model::before { left: 4%; bottom: 1%; width: 95%; height: 5%; filter: blur(14px); opacity: .52; }
+.model::after { left: 3%; bottom: 2%; width: 94%; height: 3%; filter: blur(4px); opacity: .42; }
+:global(.dark) .model::before, :global(.dark) .model::after { background: black; opacity: .95; }
+
+.display {
+  position: absolute;
+  left: 12.9%;
+  width: 48.5%;
+  top: 69.7%;
+  filter: drop-shadow(0 0 3px #ff791e80);
+}
+.lamp {
+  position: absolute;
+  top: 30.4%;
+  left: 18%;
+  width: 18%;
+  aspect-ratio: 1;
+  border-radius: 100%;
+  transform: translate(-50%,-50%);
+  background: radial-gradient(#ffbe438c, #ff8f1b21 28%, transparent 68%);
+  mix-blend-mode: screen;
+}
+.figure figcaption {
+  display: flex;
+  justify-content: space-between;
+  padding: 13px 6% 0;
+  color: var(--quiet);
+  font-size: var(--caption);
+  line-height: 1.6;
+}
+.figure button { color: var(--body); outline: none; }
+.hint { position: relative; display: block; padding: 12px 0; margin: -12px 0; }
+/* Keep the arrow and hit area aligned to the physical dial in the 3:2 artwork. */
+.arrow {
+  position: absolute;
+  top: 58cqw;
+  left: 72.2%;
+  width: 8.8%;
+  overflow: visible;
+}
+.dial {
+  position: absolute;
+  width: max(11%, 44px);
+  aspect-ratio: 1;
+  top: 52.7cqw;
+  left: 73.6%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  touch-action: manipulation;
+}
+.figure button:is(:focus-visible, :hover) { color: var(--accent); }
+.figure button:focus-visible .dial { outline: 2px solid var(--accent); outline-offset: 3px; }
+.figure button:is(:hover, :focus-visible) .dial {
+  background: radial-gradient(#ffc35169, #ff912532 54%, transparent 65%);
+}
+.figure button:active .dial {
+  background: radial-gradient(#9a31027d, #ad3a0466 54%, transparent 65%);
+}
+@media (max-width: 780px) {
+  .figure figcaption { padding-top: 9px; }
+  .arrow path { vector-effect: non-scaling-stroke; }
+  .arrow path:first-child { stroke-width: 2.5; }
+  .arrow path:last-child { stroke-width: 1; }
+}

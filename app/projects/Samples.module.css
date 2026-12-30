@@ -1,0 +1,131 @@
+.sample {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin-top: clamp(20px, 2.4vw, 32px);
+  text-align: left;
+  container-type: inline-size;
+  touch-action: manipulation;
+}
+.caption, .action { display: flex; align-items: center; }
+.caption {
+  justify-content: space-between;
+  gap: 8px;
+  padding-block: 10px;
+  font: 14px/1.5 var(--font-sans);
+  color: var(--quiet);
+}
+.action { gap: 8px; color: var(--body); }
+.action svg, .sample:is(:hover, :focus-visible) .action { color: var(--accent); }
+.photoStack, .book {
+  display: block;
+  position: relative;
+  height: 55cqw;
+  margin: 1.5cqw auto 4cqw;
+  isolation: isolate;
+}
+
+/* Two loose prints. The white borders belong to the paper, not the scan. */
+.original, .print {
+  position: absolute;
+  background: #fffaf0;
+  padding: 1.3cqw;
+  box-shadow: inset 0 0 2px #927a5842, 0 .25cqw .3cqw #321c073d, .6cqw 1.8cqw 3.4cqw #371d081f;
+}
+:global(.dark) :is(.original,.print) { box-shadow: 0 1px 3px #000d, .5cqw 1.5cqw 3.8cqw #0006; }
+.original { width: 31%; left: 5%; top: 2%; transform: rotate(-9deg); z-index: 0; }
+.print { width: 83%; right: 2%; top: 6%; transform: rotate(2.5deg); z-index: 1; }
+.photoStack img { width: 100%; height: auto; }
+.sample[aria-pressed=true] .original { z-index: 2; transform: translateX(48%) rotate(-4deg) scale(1.04); }
+.sample[aria-pressed=true] .print { transform: translate(1%, 1%) rotate(6deg) scale(.92); }
+
+/* A stitched binding under the scans, with a two-sided leaf hinged at the fold. */
+.book {
+  --blue: #244345;
+  width: 86%;
+  background: var(--blue);
+  border-radius: .6cqw .6cqw 1cqw 1cqw;
+  box-shadow:
+    0 .45cqw #b59567, 0 .72cqw #f1d8a0, 0 .95cqw #b59567,
+    0 1.36cqw #f0d7a6, 0 1.9cqw var(--blue), 0 2.5cqw 3cqw #32210e47;
+  perspective: 220cqw;
+  transform: rotate(-1deg);
+}
+:global(.dark) .book { --blue: #385957; }
+.ribbon {
+  position: absolute;
+  right: 13%;
+  top: 98%;
+  height: 11%;
+  width: 5%;
+  background: linear-gradient(#722d1b, #bb4527 65%, #9c3a24);
+  clip-path: polygon(0 0,100% 0,100% 100%,50% 76%,0 100%);
+}
+.page, .leaf {
+  position: absolute;
+  left: 1%;
+  width: 49%;
+  top: 1.5%;
+  height: 98%;
+  transform-origin: right center;
+}
+.page {
+  display: block;
+  overflow: hidden;
+  background: #f6ebcf;
+  border-radius: .3cqw 2cqw 0 0;
+  backface-visibility: hidden;
+}
+.page[data-right] { left: 50%; transform-origin: left center; border-radius: 2cqw .3cqw 0 0; }
+.page img { display: block; width: 200%; max-width: none; height: 100%; object-fit: cover; mix-blend-mode: multiply; }
+.page[data-right] img { transform: translateX(-50%); }
+.page::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #55361026, transparent 4%, #fff3 74%, transparent 85%, #361e0b4a);
+}
+.page[data-right]::after { transform: scaleX(-1); }
+.leaf { transform-style: preserve-3d; }
+.leaf .page { inset: 0; width: 100%; height: 100%; }
+.leaf .page[data-right] { transform: rotateY(180deg); transform-origin: center; }
+.sample[aria-pressed=true] .leaf { transform: rotateY(180deg); }
+.slip {
+  position: absolute;
+  top: 8%;
+  right: 6%;
+  padding: 2.4cqw 1.4cqw 1.8cqw;
+  outline: .24cqw solid #564433;
+  outline-offset: -.65cqw;
+  box-shadow: .15cqw .3cqw .6cqw #42220930;
+  background: #fff6dbe8;
+  color: #261d14;
+  writing-mode: vertical-rl;
+  font: 600 4.8cqw/1.22 "Kaiti SC", KaiTi, var(--serif);
+  letter-spacing: .13em;
+}
+.slip span {
+  margin: 1cqw auto 0;
+  height: fit-content;
+  padding: .5cqw .25cqw;
+  color: #fff1cd;
+  background: #9e3720;
+  font-size: 2.35cqw;
+  line-height: 1.15;
+  display: block;
+}
+.sample[aria-pressed=true] .slip { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .original, .print { transition: transform .48s cubic-bezier(.2,.72,.25,1), z-index .18s; }
+  .leaf { transition: transform .68s cubic-bezier(.3,.1,.16,1); }
+  .slip { transition: opacity .15s .25s; }
+  .sample[aria-pressed=true] .slip { transition-delay: 0s; }
+  .action { transition: color .16s; }
+  @media (hover: hover) {
+    .sample[aria-pressed=false]:hover .original { transform: translateX(-5%) rotate(-12deg); }
+    .sample[aria-pressed=false]:hover .print { transform: translateY(-1.8%) rotate(1deg); }
+    .sample[aria-pressed=false]:hover .leaf { transform: rotateY(7deg); }
+  }
+}
+@media (max-width: 430px) {
+  .caption { font-size: 13px; }
+}

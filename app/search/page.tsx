@@ -1,14 +1,11 @@
-import type { Metadata } from "next";
+import { sectionMetadata } from "@/lib/metadata";
 import { getAllPosts } from "@/lib/notion";
 import SiteHeader from "../components/Header";
 import Footer from "../components/Footer";
 import { PageShell, PageHero } from "../components/Page";
 import SearchClient from "./SearchClient";
 
-export const metadata: Metadata = {
-  title: "搜索",
-  description: "搜索所有文章",
-};
+export const metadata = sectionMetadata("/search", "按标题、摘要或标签搜索文章。");
 
 export default async function SearchPage() {
   const posts = (await getAllPosts({ onlyPost: true })) ?? [];
