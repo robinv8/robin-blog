@@ -7,8 +7,8 @@
   "workers_dev": false,
   "preview_urls": false,
   "routes": [
-    { "pattern": "robinren.me/*", "zone_name": "robinren.me" },
-    { "pattern": "www.robinren.me/*", "zone_name": "robinren.me" }
+    { "pattern": "robinren.me", "custom_domain": true },
+    { "pattern": "www.robinren.me", "custom_domain": true }
   ],
   "assets": {
     "directory": ".open-next/assets",

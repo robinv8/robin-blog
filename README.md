@@ -13,6 +13,8 @@ pnpm dev
 
 ## Release
 
+`wrangler.jsonc` binds `robinren.me` and `www.robinren.me` directly to the Worker as custom domains.
+
 Cloudflare Workers Builds watches `robinv8/robin-blog` on `main` for the `robinren-me` Worker. Preview builds are disabled. The project root is `/`. Use `pnpm run ci:build` as the build command and `pnpm run ci:deploy` as the deploy command. Store `NOTION_PAGE_ID` as an encrypted build variable matching the Worker's runtime secret.
 
 The build runs ESLint, packages the Worker, and checks five prerendered pages, RSS, and the sitemap before publishing. After deployment the same checks run against [robinren.me](https://robinren.me) and require the new Next.js build ID on each HTML page. A failed post-deploy check flags the release for investigation without automatically rolling back.
@@ -38,4 +40,4 @@ Run `node scripts/verify-release.mjs` after publishing. Check [RSS](https://robi
 
 ## Rollback
 
-Restore a previous tested Worker version with its R2 cache. To fall back to the pre-migration site, verify the previous Vercel deployment and domain bindings first, then detach just the two Worker routes listed in `wrangler.jsonc`. The proxied DNS records still point to the previous origin.
+Restore the last tested version of `robinren-me` in Cloudflare and verify both hosts, RSS and the sitemap. Keep the custom domains and R2 cache binding in place. Revert or fix the change on `main` so the next automatic deployment includes the correction.
