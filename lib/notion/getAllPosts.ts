@@ -1,3 +1,4 @@
+import { cache } from 'react';
 import { siteConfig } from '@/site.config';
 import { defaultMapImageUrl, idToUuid } from 'notion-utils';
 import type { Block, Collection } from 'notion-types';
@@ -71,6 +72,7 @@ async function getAlbumImages(pageId: string): Promise<string[]> {
         }
         return [...images];
     } catch (error) {
+        if (process.env.OPEN_NEXT_ORIGIN) throw error;
         console.warn(`[getAllPosts] Failed to get album images for page ${pageId}:`, error);
         return [];
     }
@@ -164,10 +166,35 @@ async function fetchAllPosts(): Promise<Post[]> {
             return data;
         }
     } catch (error) {
+        if (process.env.OPEN_NEXT_ORIGIN) throw error;
         const errorMessage = error instanceof Error ? error.message : 'Unknown error';
         console.error(`Failed to get posts from Notion:`, errorMessage);
         return [];
     }
+}
+
+// Only share resolved data across Worker requests. React deduplicates
+// concurrent reads within a single render. Fail a refresh instead of
+// replacing the last good ISR entry with an empty page on a Notion error.
+let snapshot: { at: number; posts: Post[] } | undefined;
+const readWorkerPosts = cache(async () => {
+    if (snapshot && Date.now() - snapshot.at < CACHE_TTL) return snapshot.posts;
+    const posts = await fetchAllPosts();
+    if (!posts.length) throw new Error('Empty Notion database during revalidation');
+    snapshot = { at: Date.now(), posts };
+    return posts;
+});
+
+async function readBuildPosts() {
+    if (!postsCache || Date.now() - postsCache.at > CACHE_TTL) {
+        postsCache = { at: Date.now(), promise: fetchAllPosts() };
+    }
+    const data = await postsCache.promise;
+    if (!data.length) {
+        postsCache = null;
+        throw new Error('No posts returned by Notion');
+    }
+    return data;
 }
 
 export async function getAllPosts({
@@ -183,15 +210,7 @@ export async function getAllPosts({
     onlyPage?: boolean;
     onlyHidden?: boolean;
 } = {}): Promise<Post[] | null> {
-    if (!postsCache || Date.now() - postsCache.at > CACHE_TTL) {
-        postsCache = { at: Date.now(), promise: fetchAllPosts() };
-    }
-
-    const data = await postsCache.promise;
-    // 缓存失败的结果会导致后续所有页面拿到空数据，遇到失败立即失效
-    if (data.length === 0) {
-        postsCache = null;
-    }
+    const data = await (process.env.OPEN_NEXT_ORIGIN ? readWorkerPosts() : readBuildPosts());
 
     return filterPublishedPosts({
         posts: data,

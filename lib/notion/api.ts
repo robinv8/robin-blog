@@ -78,6 +78,9 @@ function isRetryable(error: unknown): boolean {
  */
 export async function notionGetPage(pageId: string) {
     const api = createNotionApi();
+    // Worker isolates share module state across requests. A queued waiter
+    // cannot depend on another request's I/O or lifetime.
+    if (process.env.OPEN_NEXT_ORIGIN) return api.getPage(pageId);
     let lastError: unknown;
 
     for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {

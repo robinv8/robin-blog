@@ -1,36 +1,33 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Robin Ren
 
-## Getting Started
+[robinren.me](https://robinren.me) runs on Cloudflare Workers with Next.js and OpenNext. It reads published posts, albums, and pages from Notion.
 
-First, run the development server:
+## Development
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
+Use Node.js 24 and the pnpm version pinned in `package.json`. Set `NOTION_PAGE_ID` in an ignored `.env.local` file before building. For local Worker previews, set the same value in `.dev.vars`.
+
+```sh
+pnpm install --frozen-lockfile
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Release
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```sh
+pnpm lint
+pnpm preview:worker
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Check the homepage clock, photo viewer, project links, article navigation, feeds, and redirects. Stop the preview, then publish with an authenticated Wrangler session.
 
-## Learn More
+```sh
+pnpm deploy:worker
+```
 
-To learn more about Next.js, take a look at the following resources:
+The release builds the app, strips local dotenv values from the Worker, populates the private R2 incremental cache, and deploys the Worker configured in `wrangler.jsonc`. The production Worker has a separate `NOTION_PAGE_ID` secret. Keep it aligned with the build environment. Do not upload a complete local dotenv file.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Check [the site](https://robinren.me), [RSS](https://robinren.me/feed), and [the sitemap](https://robinren.me/sitemap.xml) after publishing. The `www` host redirects to the same path on the apex domain. Pushing to `main` does not publish the site.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Rollback
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Restore a previous tested Worker version with its R2 cache. To fall back to the pre-migration site, verify the previous Vercel deployment and domain bindings first, then detach just the two Worker routes listed in `wrangler.jsonc`. The proxied DNS records still point to the previous origin.
