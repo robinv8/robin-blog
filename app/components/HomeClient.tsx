@@ -24,13 +24,13 @@ function Introduction() {
         <>
           <p>I live in Hangzhou and have been writing code for over a decade. These days I work on MindMux and <Link href="/projects#brain-md">brain.md</Link> at MindFly Lab.</p>
           <p>I turned <Link href="/posts/macbook-pro-fnos-nas-setup">an old MacBook into a NAS</Link>. Lately I’ve been tinkering with 3D prints and electronics.</p>
-          <p>I love making coffee and riding bikes with a friend. Our families often take the kids out together.</p>
+          <p>I love making coffee, cycling with a friend, and taking my kid out.</p>
         </>
       ) : (
         <>
           <p>我住在杭州，写了十多年代码。现在在 MindFly&nbsp;Lab 做 MindMux 和 <Link href="/projects#brain-md">brain.md</Link>。</p>
           <p>家里的 <Link href="/posts/macbook-pro-fnos-nas-setup">NAS</Link> 是用旧电脑改的。最近在玩 3D 打印，想给打印出来的小玩意儿通上电。</p>
-          <p>喜欢做咖啡，跟搭子骑车，两家人一起遛娃。</p>
+          <p>喜欢做咖啡，跟搭子骑车，遛娃。</p>
         </>
       )}
       <div className={styles.contact}>
