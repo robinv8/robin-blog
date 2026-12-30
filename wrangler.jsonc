@@ -2,6 +2,8 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "robinren-me",
   "main": ".open-next/worker.js",
+  // next-themes serializes a function for the browser, where Wrangler's __name helper is unavailable.
+  "keep_names": false,
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "workers_dev": false,

@@ -36,6 +36,18 @@ async function loadPage(path, type) {
   return response.text();
 }
 
+function verifyThemeScript(html) {
+  const beforeContent = html.split(/<(?:header|main)\b/i, 1)[0];
+  const scripts = beforeContent.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi);
+  const theme = [...scripts].find(([, attrs, code]) =>
+    !/\s(?:src|async|defer|nomodule|type)\b/i.test(attrs) &&
+    code.includes("localStorage") && code.includes("prefers-color-scheme")
+  );
+  assert(theme, "Missing synchronous theme script before page content");
+  // next-themes serializes a function without the Worker's esbuild helpers.
+  assert(!/\b__name\b/.test(theme[2]), "Theme script depends on Worker-only __name");
+}
+
 async function verify([path, marker, type = "html"]) {
   const html = await loadPage(path, type);
   if (type === "xml") {
@@ -43,6 +55,7 @@ async function verify([path, marker, type = "html"]) {
     return;
   }
   assert(html.includes(buildId), "Build ID mismatch");
+  verifyThemeScript(html);
   const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i)?.[1] ?? "";
   assert(/<h1\b/.test(main) && main.replace(/<[^>]+>/g, "").trim(), "Empty page");
   assert(marker.test(main), "Missing page content");
