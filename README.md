@@ -17,6 +17,8 @@ Cloudflare Workers Builds watches `robinv8/robin-blog` on `main` for the `robinr
 
 The build runs ESLint, packages the Worker, and checks five prerendered pages, RSS, and the sitemap before publishing. After deployment the same checks run against [robinren.me](https://robinren.me) and require the new Next.js build ID on each HTML page. A failed post-deploy check flags the release for investigation without automatically rolling back.
 
+If a push produces no build, check that the Cloudflare Workers and Pages GitHub App still has access to `robinv8/robin-blog`. Public repositories can appear in Cloudflare's repository picker even when the app cannot receive their push events.
+
 ### Manual release
 
 ```sh
