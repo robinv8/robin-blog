@@ -13,6 +13,12 @@ pnpm dev
 
 ## Release
 
+Cloudflare Workers Builds watches `robinv8/robin-blog` on `main` for the `robinren-me` Worker. Preview builds are disabled. The project root is `/`. Use `pnpm run ci:build` as the build command and `pnpm run ci:deploy` as the deploy command. Store `NOTION_PAGE_ID` as an encrypted build variable matching the Worker's runtime secret.
+
+The build runs ESLint, packages the Worker, and checks five prerendered pages before publishing. After deployment the same checks run against [robinren.me](https://robinren.me) and require the new Next.js build ID. A failed post-deploy check flags the release for investigation without automatically rolling back.
+
+### Manual release
+
 ```sh
 pnpm lint
 pnpm preview:worker
@@ -26,7 +32,7 @@ pnpm deploy:worker
 
 The release builds the app, strips local dotenv values from the Worker, populates the private R2 incremental cache, and deploys the Worker configured in `wrangler.jsonc`. The production Worker has a separate `NOTION_PAGE_ID` secret. Keep it aligned with the build environment. Do not upload a complete local dotenv file.
 
-Check [the site](https://robinren.me), [RSS](https://robinren.me/feed), and [the sitemap](https://robinren.me/sitemap.xml) after publishing. The `www` host redirects to the same path on the apex domain. Pushing to `main` does not publish the site.
+Run `node scripts/verify-release.mjs` after publishing. Check [RSS](https://robinren.me/feed) and [the sitemap](https://robinren.me/sitemap.xml). The `www` host redirects to the same path on the apex domain.
 
 ## Rollback
 
