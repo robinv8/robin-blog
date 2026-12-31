@@ -81,6 +81,11 @@ export default function PostView({
             <NotionPageRenderer key={post.id} recordMap={recordMap} />
           </article>
           <footer className={styles.colophon}>
+            {post.slug === "2026-summary" && !isEn && (
+              <p className={styles.topics}>
+                <Link href="/projects/chupian" className="text-bl-acc">接着读 · 如果当时横着拍呢？「出片」创作记录 →</Link>
+              </p>
+            )}
             {tags.length > 0 && (
               <p className={styles.topics}>
                 {tags.map((tag) => (

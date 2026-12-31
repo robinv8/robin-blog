@@ -46,6 +46,9 @@ export default async function Photography() {
             </a>
             <T zh="」冲洗而成。" en="." />
           </p>
+          <Link href="/projects/chupian">
+            <T zh="出片的创作记录" en="Making Chupian" /> <span aria-hidden>→</span>
+          </Link>
           {albums?.map(album => (
             <Link key={album.id} href={`/photography/${encodeURIComponent(album.slug ?? album.id)}`}>
               <T {...albumTitle(album.title)} /> <span aria-hidden>→</span>

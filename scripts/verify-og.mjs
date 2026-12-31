@@ -49,8 +49,13 @@ async function routes(path) {
     pages.add(url.pathname);
   }
   assert(pages.has("/") && pages.has("/posts"), "Missing sitemap pages");
+  assert(pages.has("/projects/chupian"), "Missing Chupian article in sitemap");
   assert(pages.has("/en") && !pages.has("/search"), "Invalid sitemap language or search entry");
   return pages;
+}
+
+function isArticle(path) {
+  return /^\/(en\/)?posts\//.test(path) || path === "/projects/chupian";
 }
 
 function imagePath(html, path) {
@@ -73,7 +78,7 @@ function imagePath(html, path) {
   for (const key of ["canonical", "og:url"]) {
     assert(new URL(get(key)).href === origin + path, "Incorrect " + key);
   }
-  assert(get("og:type") === (/^\/(en\/)?posts\//.test(path) ? "article" : "website"), "Incorrect og:type");
+  assert(get("og:type") === (isArticle(path) ? "article" : "website"), "Incorrect og:type");
   assert(get("twitter:card") === "summary_large_image", "Incorrect Twitter card");
   for (const key of ["title", "description", "image", "image:alt"]) {
     assert(get("twitter:" + key) === get("og:" + key), "Twitter and OG disagree on " + key);
@@ -104,7 +109,7 @@ function verifySeo(html, path) {
     .map(([, json]) => { const data = JSON.parse(json); return [data["@type"], data]; }));
   const expected = new Map([["/", "WebSite"], ["/about", "ProfilePage"], ["/projects", "ItemList"], ["/photography", "ImageGallery"]]);
   if (expected.has(primary)) assert(schemas.has(expected.get(primary)), "Missing page schema");
-  if (primary.startsWith("/posts/")) {
+  if (isArticle(path)) {
     const post = schemas.get("BlogPosting");
     assert(post?.mainEntityOfPage === origin + path && post.author?.name && post.headline, "Incorrect article schema");
     assert(schemas.has("BreadcrumbList"), "Missing article breadcrumbs");

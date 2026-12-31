@@ -20,7 +20,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Read sequentially so the route handler can reuse the resolved Worker snapshot.
     const posts = await getAllPosts({ onlyPost: true }) ?? [];
     const albums = await getAllPosts({ onlyPhotography: true }) ?? [];
-    const paths = ['', '/en', '/posts', '/tags', '/photography', '/projects', '/friends', '/about'];
+    const paths = ['', '/en', '/posts', '/tags', '/photography', '/projects', '/projects/chupian', '/friends', '/about'];
     if (await hasBooks()) paths.push('/books');
 
     const tagPages = Object.entries(getAllTagsFromPosts(posts))

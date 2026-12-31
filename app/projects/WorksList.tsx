@@ -33,9 +33,14 @@ export default function WorksList() {
             <p>
               {en ? work.descEn : work.descZh}
               {work.id === "dipian" && (
-                <Link href="/photography" className={styles.roll}>
-                  {en ? "My prints" : "看照片"} <span aria-hidden>→</span>
-                </Link>
+                <>
+                  <Link href="/photography" className={styles.roll}>
+                    {en ? "My prints" : "看照片"} <span aria-hidden>→</span>
+                  </Link>
+                  <Link href="/projects/chupian" className={styles.roll}>
+                    {en ? "Making Chupian" : "创作记录"} <span aria-hidden>→</span>
+                  </Link>
+                </>
               )}
             </p>
             {work.id === "dipian" && <Prints />}

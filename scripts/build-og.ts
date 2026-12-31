@@ -195,6 +195,11 @@ async function main() {
   await save({path:"/", title:siteConfig.title});
   await save({path:"/en", title:siteConfig.title});
   for (const [path, label] of Object.entries(pageTitles)) await save({path,title:label.zh});
+  await save({
+    path: "/projects/chupian",
+    title: "出片的创作记录",
+    cover: await loadImage(await readFile("content/prints/boardwalk_after.jpg")),
+  });
   for (const tag of Object.keys(getAllTagsFromPosts(posts))) {
     if (tag.trim()) await save({path:"/tags/" + encodeURIComponent(tag), title:"#"+tag, tag:true});
   }
