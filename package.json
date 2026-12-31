@@ -3,15 +3,16 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "pnpm run build:og && next dev",
+    "build": "pnpm run build:og && next build",
     "start": "next start",
     "lint": "eslint",
     "build:worker": "opennextjs-cloudflare build && node scripts/prepare-worker.mjs",
     "preview:worker": "pnpm run build:worker && opennextjs-cloudflare preview",
     "deploy:worker": "pnpm run build:worker && opennextjs-cloudflare deploy",
-    "ci:build": "node -e \"if (!process.env.NOTION_PAGE_ID?.trim()) throw new Error('Missing NOTION_PAGE_ID')\" && pnpm lint && pnpm run build:worker && node scripts/verify-release.mjs --local",
-    "ci:deploy": "opennextjs-cloudflare deploy && node scripts/verify-release.mjs"
+    "ci:build": "node -e \"if (!process.env.NOTION_PAGE_ID?.trim()) throw new Error('Missing NOTION_PAGE_ID')\" && pnpm lint && pnpm run build:worker && node scripts/verify-release.mjs --local && node scripts/verify-og.mjs --local",
+    "ci:deploy": "opennextjs-cloudflare deploy && node scripts/verify-release.mjs && node scripts/verify-og.mjs --live",
+    "build:og": "tsx scripts/build-og.ts"
   },
   "dependencies": {
     "@giscus/react": "^3.1.0",
@@ -28,6 +29,10 @@
     "react-tweet": "^3.3.0"
   },
   "devDependencies": {
+    "@expo-google-fonts/lora": "0.4.2",
+    "@expo-google-fonts/noto-serif-sc": "0.4.4",
+    "@napi-rs/canvas": "1.2.1",
+    "@next/env": "16.5.3",
     "@opennextjs/cloudflare": "1.21.2",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
@@ -36,6 +41,7 @@
     "eslint": "^9",
     "eslint-config-next": "16.5.3",
     "tailwindcss": "^4",
+    "tsx": "^4.23.18",
     "typescript": "^5",
     "wrangler": "4.177.0"
   },

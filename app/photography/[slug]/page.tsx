@@ -66,7 +66,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return { title: "Album not found" };
   }
 
-  return pageMetadata(`/photography/${encodeURIComponent(slug)}`, albumTitle(post.title).zh, post.summary, post.page_cover ?? undefined);
+  const title = albumTitle(post.title).zh;
+  const description = post.summary?.trim() || `Robin 的摄影相册《${title}》。`;
+  return pageMetadata(`/photography/${encodeURIComponent(slug)}`, title, description);
 }
 
 export async function generateStaticParams() {

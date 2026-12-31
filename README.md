@@ -11,6 +11,14 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
+## Share cards
+
+`pnpm dev` and `pnpm build` run `pnpm build:og` before Next.js starts. The generator reads published Notion entries, uses the site's illustrations and bundled build-time fonts, and writes 1200 × 630 JPEGs in `public/og/` plus a URL map in `lib/generated/og.json`. Both outputs are ignored by Git. Run a new build after a Notion publication or title change. Until the next build, a newly discovered path uses the homepage card.
+
+For a custom cover, use an absolute URL for an image in `public/posts/` as the Notion cover. An unavailable or unsupported image falls back to a title card. The generator only reads local assets and approved HTTPS image hosts. No signed URLs are used in the share tags.
+
+Run `node scripts/verify-og.mjs --local` after building or `node scripts/verify-og.mjs --live` against production. The checks cover all sitemap pages and search, with matching Open Graph and X tags and a distinct, decodable JPEG per URL.
+
 ## Release
 
 `wrangler.jsonc` binds `robinren.me` and `www.robinren.me` directly to the Worker as custom domains.

@@ -8,7 +8,7 @@ import HomeClient from './components/HomeClient';
 
 export const revalidate = 300;
 export const metadata = {
-  ...pageMetadata('/', siteConfig.title, siteConfig.description, '/weekend-couple.webp'),
+  ...pageMetadata('/', siteConfig.title),
   title: { absolute: siteConfig.title },
 };
 

@@ -1,15 +1,32 @@
-import React from "react";
+import { cache } from "react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { getTextContent } from "notion-utils";
 import { getPostBlocks, getAllPosts } from "@/lib/notion";
-import { siteConfig } from "../../../site.config";
-import { Post } from "@/schema/post";
+import { pageMetadata } from "@/lib/metadata";
+import { siteConfig } from "@/site.config";
+import type { Post } from "@/schema/post";
 import { getPostLang } from "@/lib/i18n";
 import PostView from "./PostView";
 
 type Props = {
   params: Promise<{ slug: string }>;
 };
+
+// Share the page fetch with the renderer when an article has no summary.
+const getArticleBlocks = cache(getPostBlocks);
+
+async function firstParagraph(id: string) {
+  const { block } = await getArticleBlocks(id);
+  for (const child of block[id]?.value?.content ?? []) {
+    const paragraph = block[child]?.value;
+    if (paragraph?.type !== "text" || paragraph.alive === false || paragraph.parent_id !== id) continue;
+    const text = getTextContent(paragraph.properties?.title).replace(/\s+/g, " ").trim();
+    if (!text || /^https?:\/\/\S+$/.test(text)) continue;
+    const characters = Array.from(text);
+    return characters.length > 160 ? characters.slice(0, 159).join("").trimEnd() + "…" : text;
+  }
+}
 
 // 预渲染时非 ASCII 的动态参数会以 percent-encoded 形式传入，统一解码
 function decodeSlug(raw: string): string {
@@ -31,30 +48,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return { title: "Post not found" };
   }
 
-  const url = `${siteConfig.link}/posts/${encodeURIComponent(slug)}`;
-  const images = post.page_cover ? [post.page_cover] : undefined;
-
-  return {
-    title: post.title,
-    description: post.summary,
-    alternates: { canonical: url, types: { "application/rss+xml": "/feed" } },
-    openGraph: {
-      title: post.title,
-      description: post.summary,
-      url,
-      siteName: siteConfig.title,
-      locale: getPostLang(post) === "en" ? "en_US" : "zh_CN",
-      type: "article",
-      publishedTime: new Date(post.date).toISOString(),
-      images,
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: post.title,
-      description: post.summary,
-      images,
-    },
-  };
+  const lang = getPostLang(post);
+  const title = post.title?.trim() || slug;
+  const description = post.summary?.trim() || await firstParagraph(post.id) ||
+    (lang === "en" ? `${title} by ${siteConfig.author}.` : `${siteConfig.author} 的文章《${title}》。`);
+  return pageMetadata(`/posts/${encodeURIComponent(slug)}`, title, description, {
+    lang,
+    publishedTime: new Date(post.date).toISOString(),
+  });
 }
 
 export default async function BlogPost({ params }: Props) {
@@ -71,7 +72,7 @@ export default async function BlogPost({ params }: Props) {
   const variantsWithBlocks = await Promise.all(
     variants.map(async (post) => ({
       post,
-      recordMap: await getPostBlocks(post.id),
+      recordMap: await getArticleBlocks(post.id),
     }))
   );
 

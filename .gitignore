@@ -47,3 +47,7 @@ next-env.d.ts
 .open-next/
 .wrangler/
 .dev.vars*
+
+# Built from the current published Notion index before Next.js runs
+/public/og/
+/lib/generated/og.json

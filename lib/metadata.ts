@@ -1,11 +1,21 @@
 import type { Metadata } from "next";
 import { pageTitles } from "@/content/pageTitles";
+import ogImages from "@/lib/generated/og.json";
+import type { Lang } from "@/lib/i18n";
 import { siteConfig } from "@/site.config";
 
 export function pageMetadata(
-  path: string, title: string, description = siteConfig.description, image?: string,
+  path: string,
+  title: string,
+  description = siteConfig.description,
+  { lang = "zh", publishedTime }: { lang?: Lang; publishedTime?: string } = {},
 ): Metadata {
   const url = new URL(path, siteConfig.link).href;
+  const imagePath = ogImages[path] ?? ogImages["/"];
+  const image = {
+    url: new URL(imagePath, siteConfig.link).href,
+    alt: imagePath === ogImages["/"] ? siteConfig.title : `${title} | ${siteConfig.title}`,
+  };
   return {
     title,
     description,
@@ -15,10 +25,16 @@ export function pageMetadata(
     },
     openGraph: {
       title, description, url,
-      type: "website",
       siteName: siteConfig.title,
-      locale: "zh_CN",
-      images: image ? [image] : undefined,
+      locale: lang === "en" ? "en_US" : "zh_CN",
+      images: [{ ...image, width: 1200, height: 630, type: "image/jpeg" }],
+      ...(publishedTime ? { type: "article", publishedTime } : { type: "website" }),
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [image],
     },
   };
 }
