@@ -6,6 +6,7 @@ import { useTheme } from 'next-themes';
 import { defaultMapImageUrl } from 'notion-utils';
 import type { Block, ExtendedRecordMap } from 'notion-types';
 import dynamic from 'next/dynamic';
+import { siteConfig } from '@/site.config';
 
 import 'react-notion-x/src/styles.css';
 import 'prismjs/themes/prism-tomorrow.css';
@@ -33,9 +34,12 @@ const Modal = dynamic(() =>
 
 const noopSubscribe = () => () => {};
 
-// Notion's image proxy redirects to login for bookmark previews, so load those from the source.
-const mapImageUrl = (url: string | undefined, block: Block) =>
-    block.type === 'bookmark' && url?.startsWith('http') ? url : defaultMapImageUrl(url, block);
+const mapImageUrl = (url: string | undefined, block: Block) => {
+    if (block.type === 'image' && url?.startsWith(`${siteConfig.link}/posts/`)) return url;
+    // Notion's image proxy redirects to login for bookmark previews.
+    if (block.type === 'bookmark' && url?.startsWith('http')) return url;
+    return defaultMapImageUrl(url, block);
+};
 
 export function NotionPageRenderer({ recordMap }: { recordMap: ExtendedRecordMap }) {
     const { resolvedTheme } = useTheme();
