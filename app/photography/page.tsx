@@ -1,5 +1,8 @@
 import { sectionMetadata } from "@/lib/metadata";
 import { albumTitle } from "@/content/pageTitles";
+import { roll } from "@/content/prints";
+import { siteConfig } from "@/site.config";
+import { JsonLd } from "../components/StructuredData";
 import Link from "next/link";
 import { getAllPosts } from "@/lib/notion";
 import { WORKS } from "@/lib/projects";
@@ -19,6 +22,20 @@ export default async function Photography() {
   return (
     <PageShell>
       <SiteHeader />
+      <JsonLd data={{
+        "@context": "https://schema.org",
+        "@type": "ImageGallery",
+        name: "出片",
+        url: `${siteConfig.link}/photography`,
+        image: roll.map(({ title, developed, alt, caption }, index) => ({
+          "@type": "ImageObject",
+          url: `${siteConfig.link}/photography#frame-${index + 1}`,
+          contentUrl: new URL(developed.src, siteConfig.link).href,
+          name: title.zh,
+          description: alt.zh,
+          caption: caption.zh,
+        })),
+      }} />
       <main className={styles.page}>
         <Darkroom />
         <div className={styles.credits}>

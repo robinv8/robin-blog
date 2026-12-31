@@ -11,6 +11,10 @@ import { T } from "../../components/LangProvider";
 import PostList from "../../components/PostList";
 import { PageShell, PageHero } from "../../components/Page";
 
+import { Breadcrumbs } from "../../components/StructuredData";
+
+export const revalidate = 300;
+
 type Props = {
   params: Promise<{ tag: string }>;
 };
@@ -27,7 +31,12 @@ function decodeTag(raw: string): string {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { tag: rawTag } = await params;
   const tag = decodeTag(rawTag);
-  return pageMetadata(`/tags/${encodeURIComponent(tag)}`, `#${tag}`, `标签「${tag}」下的所有文章。`);
+  const posts = await getAllPosts({ onlyPost: true }) ?? [];
+  const count = getAllTagsFromPosts(posts)[tag] ?? 0;
+  return {
+    ...pageMetadata(`/tags/${encodeURIComponent(tag)}`, `${tag}相关文章`, `Robin 写过的 ${count} 篇「${tag}」相关文章，按年份排列。`),
+    robots: { index: count >= 2, follow: true },
+  };
 }
 
 export async function generateStaticParams() {
@@ -48,6 +57,7 @@ export default async function TagPage({ params }: Props) {
 
   return (
     <PageShell>
+      <Breadcrumbs links={[["Robin Ren", "/"], ["标签", "/tags"], [tag, "/tags/" + encodeURIComponent(tag)]]} />
       <SiteHeader />
       <main>
         <PageHero

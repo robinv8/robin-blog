@@ -1,6 +1,7 @@
 "use client";
 
 import React, { createContext, useContext, useEffect, useSyncExternalStore } from "react";
+import { usePathname } from "next/navigation";
 import type { Lang } from "@/lib/i18n";
 
 const LangContext = createContext<{ lang: Lang; setLang: (l: Lang) => void }>({
@@ -37,13 +38,23 @@ function setLang(l: Lang) {
 }
 
 export function LangProvider({ children }: { children: React.ReactNode }) {
-  const lang = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+  // Static routes resolve usePathname during prerender. An explicit language
+  // URL must always match its HTML, including after client-side navigation.
+  const path = usePathname();
+  const preference = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+  const routeLang = path === "/en" || path.startsWith("/en/posts/") ? "en"
+    : path === "/" || path.startsWith("/posts/") ? "zh" : null;
+  const lang = routeLang ?? preference;
 
   useEffect(() => {
-    document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
-  }, [lang]);
+    if (routeLang && routeLang !== getSnapshot()) setLang(routeLang);
+  }, [routeLang]);
 
-  return <LangContext.Provider value={{ lang, setLang }}>{children}</LangContext.Provider>;
+  return (
+    <html lang={lang === "zh" ? "zh-CN" : "en"} className="scroll-smooth" suppressHydrationWarning>
+      <LangContext.Provider value={{ lang, setLang }}>{children}</LangContext.Provider>
+    </html>
+  );
 }
 
 export function useLang() {

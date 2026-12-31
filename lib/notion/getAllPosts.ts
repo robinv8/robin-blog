@@ -124,6 +124,8 @@ async function fetchAllPosts(): Promise<Post[]> {
                         ...raw,
                         fullWidth: page.format?.page_full_width ?? false,
                         date: (raw.date?.start_date ? dayjs.tz(raw.date.start_date) : dayjs(page.created_time)).valueOf(),
+                        lastEditedTime: Number.isFinite(page.last_edited_time) && page.last_edited_time > 0
+                            && page.last_edited_time <= Date.now() ? page.last_edited_time : undefined,
                     };
 
                     // Generate slug from title if slug is missing

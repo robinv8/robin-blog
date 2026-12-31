@@ -15,21 +15,28 @@ const sections = [
   { href: "/about", zh: "关于", en: "About" },
 ];
 
-export default function SiteHeader({ title }: { title?: Bi | string }) {
+export default function SiteHeader({ title, translation }: { title?: Bi | string; translation?: string | null }) {
   const { lang } = useLang();
   const en = lang === "en";
   const path = usePathname();
-  const section = path.split("/")[1];
+  const section = path.replace(/^\/en\//, "/").split("/")[1];
+  const alternate = path === "/" ? "/en" : path === "/en" ? "/" : translation;
   const active = section === "tags" ? "/posts" : `/${section}`;
   const page = title ?? (Object.hasOwn(pageTitles, path) ? pageTitles[path as keyof typeof pageTitles] : undefined);
   const label = typeof page === "string" ? page : page?.[lang];
-  // The language switch doesn't navigate, so Next's static metadata stays in Chinese.
+  // Localize only shared routes. Preserve SEO titles on pages with their own URL.
   useEffect(() => {
-    if (label) document.title = `${label} | Robin Ren`;
-  }, [label]);
+    if (!en || alternate !== undefined || !label) return;
+    const original = document.title;
+    const localized = `${label} | Robin Ren`;
+    document.title = localized;
+    return () => {
+      if (document.title === localized) document.title = original;
+    };
+  }, [en, alternate, label]);
   return (
     <header className={styles.header} id="top">
-      <Link className={styles.mark} href="/" aria-label={en ? "Robin Ren, home" : "Robin Ren 首页"}>
+      <Link className={styles.mark} href={en ? "/en" : "/"} aria-label={en ? "Robin Ren, home" : "Robin Ren 首页"}>
         R<span>.</span>
       </Link>
       <nav aria-label={en ? "Main" : "主导航"}>
@@ -51,7 +58,7 @@ export default function SiteHeader({ title }: { title?: Bi | string }) {
             <path d="m16 16 5 5" strokeLinecap="round" />
           </svg>
         </Link>
-        <Toggles />
+        <Toggles translation={alternate} />
       </div>
     </header>
   );

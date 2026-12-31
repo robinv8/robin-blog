@@ -35,7 +35,9 @@ export function createNotionApi() {
 }
 
 const MAX_CONCURRENT = 1;
-const MIN_GAP_MS = 250;
+// Both languages are prerendered by separate workers. Pace build reads
+// across the two queues to avoid bursts against Notion during export.
+const MIN_GAP_MS = process.env.NODE_ENV === 'production' ? 1200 : 250;
 const MAX_ATTEMPTS = 8;
 
 let active = 0;

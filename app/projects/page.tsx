@@ -1,4 +1,5 @@
-import { sectionMetadata } from "@/lib/metadata";
+import { ProjectsSchema } from "../components/StructuredData";
+import { pageMetadata } from "@/lib/metadata";
 import { findBridgePhoto } from "@/content/photography";
 import { getAllPosts } from "@/lib/notion";
 import SiteHeader from "../components/Header";
@@ -11,7 +12,7 @@ import WorksList from "./WorksList";
 import styles from "./Projects.module.css";
 
 export const revalidate = 300;
-export const metadata = sectionMetadata("/projects", "我做的出片、九州志、小通话、迷你时光、WebShift 和 X History，动手做过的小实验，还有我参与的 brain.md、Apache Answer 和思否。");
+export const metadata = pageMetadata("/projects", "个人作品与开源项目", "我做的出片、九州志、小通话、迷你时光、WebShift 和 X History，动手做过的小实验，还有我参与的 brain.md、Apache Answer 和思否。");
 
 export default async function ProjectsPage() {
   const albums = await getAllPosts({ onlyPhotography: true });
@@ -19,6 +20,7 @@ export default async function ProjectsPage() {
 
   return (
     <PageShell>
+      <ProjectsSchema />
       <SiteHeader />
       <main className={styles.work}>
         <div className={styles.intro}>

@@ -22,11 +22,11 @@
   margin-bottom: clamp(24px, 3vw, 42px);
 }
 .actions > * { padding-block: 6px; }
-.actions button {
+.actions .translation {
   color: var(--accent);
   text-underline-offset: 4px;
 }
-.actions button:hover { text-decoration: underline; }
+.actions .translation:hover { text-decoration: underline; }
 .intro h1 {
   font: 600 clamp(30px, 4.2vw, 52px)/1.32 var(--serif);
   letter-spacing: -.035em;

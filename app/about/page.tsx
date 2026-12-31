@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { findBridgePhoto, orangeBridge } from "@/content/photography";
 import { roll } from "@/content/prints";
-import { sectionMetadata } from "@/lib/metadata";
+import { ProfileSchema } from "../components/StructuredData";
+import { pageMetadata } from "@/lib/metadata";
 import { getAllPosts } from "@/lib/notion";
 import Footer from "../components/Footer";
 import Header from "../components/Header";
@@ -13,7 +14,7 @@ import PhotoStack, { type Snapshot } from "./PhotoStack";
 import styles from "./About.module.css";
 
 export const revalidate = 60;
-export const metadata = sectionMetadata("/about", "我是 Robin，住在杭州，在 MindFly Lab 做 AI 产品。我做了「出片」和像素时钟「迷你时光」，平时喜欢骑车、做咖啡。");
+export const metadata = pageMetadata("/about", "关于我｜从思否到 MindFly Lab", "我是 Robin，住在杭州，在 MindFly Lab 做 AI 产品。我做了「出片」和像素时钟「迷你时光」，平时喜欢骑车、做咖啡。");
 
 function Bio() {
   return (
@@ -33,7 +34,7 @@ function Bio() {
             <p>I live in Hangzhou. I used to lead frontend architecture at SegmentFault. Now I’m a founding engineer at MindFly Lab, working on MindMux and <Link href="/projects#brain-md">brain.md</Link>.</p>
             <p>I had a camera roll full of photos of my wife I couldn’t bear to delete but didn’t want to share. I built <Link href="/photography">Chupian</Link> to give those shots another chance.</p>
             <p>I also made <a href="https://clock.robinren.me/">Mini Time</a>, a 64 × 64 pixel clock. You can design a clock face with your own photos.</p>
-            <p>I like <Link href="/posts/Making%20coffee">making coffee</Link>, cycling and taking my son out. Lately I’ve been trying 3D printing, and I’d love to build little gadgets with him.</p>
+            <p>I like <Link href="/en/posts/Making%20coffee">making coffee</Link>, cycling and taking my son out. Lately I’ve been trying 3D printing, and I’d love to build little gadgets with him.</p>
           </>
         }
       />
@@ -58,6 +59,7 @@ export default async function AboutPage() {
 
   return (
     <PageShell>
+      <ProfileSchema />
       <Header />
       {localized ? (
         <main className={styles.about}>

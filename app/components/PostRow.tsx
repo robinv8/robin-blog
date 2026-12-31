@@ -1,3 +1,4 @@
+import { postPath } from "@/lib/i18n";
 import Link from "next/link";
 import { formatDate } from "@/lib/date";
 import { getTags } from "@/lib/tags";
@@ -29,7 +30,7 @@ export default function PostRow({
   const tags = showTags ? getTags(post) : [];
   return (
     <div className={styles.row}>
-      <Link href={`/posts/${encodeURIComponent(post.slug ?? post.id)}`} className={styles.entry}>
+      <Link href={postPath(post)} className={styles.entry}>
         <span className={styles.label}>
           <span><Match text={post.title ?? ""} query={query} /></span>
           {showSummary && post.summary && (

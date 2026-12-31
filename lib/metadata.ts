@@ -4,23 +4,29 @@ import ogImages from "@/lib/generated/og.json";
 import type { Lang } from "@/lib/i18n";
 import { siteConfig } from "@/site.config";
 
+export function shareImage(path: string) {
+  return new URL(ogImages[path] ?? ogImages["/"], siteConfig.link).href;
+}
+
 export function pageMetadata(
   path: string,
   title: string,
   description = siteConfig.description,
-  { lang = "zh", publishedTime }: { lang?: Lang; publishedTime?: string } = {},
+  { lang = "zh", publishedTime, bilingual }: { bilingual?: boolean; lang?: Lang; publishedTime?: string } = {},
 ): Metadata {
   const url = new URL(path, siteConfig.link).href;
-  const imagePath = ogImages[path] ?? ogImages["/"];
+  const zh = new URL(path.replace(/^\/en(?=\/|$)/, "") || "/", siteConfig.link);
+  const en = new URL("/en" + (zh.pathname === "/" ? "" : zh.pathname), siteConfig.link);
   const image = {
-    url: new URL(imagePath, siteConfig.link).href,
-    alt: imagePath === ogImages["/"] ? siteConfig.title : `${title} | ${siteConfig.title}`,
+    url: shareImage(path),
+    alt: path === "/" || path === "/en" ? siteConfig.title : `${title} | ${siteConfig.title}`,
   };
   return {
     title,
     description,
     alternates: {
       canonical: url,
+      languages: bilingual ? { "zh-CN": zh.href, en: en.href, "x-default": zh.href } : undefined,
       types: { "application/rss+xml": "/feed" },
     },
     openGraph: {

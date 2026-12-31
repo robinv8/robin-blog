@@ -171,10 +171,11 @@ export default function Darkroom() {
       </figure>
       <div className={styles.strip} role="group" aria-label={en ? "Film strip" : "选择照片"}>
         {roll.map((item, i) => (
-          <button type="button" key={item.developed.src} aria-current={i === index ? "true" : undefined}
+          <button type="button" id={`frame-${i + 1}`} key={item.developed.src} aria-current={i === index ? "true" : undefined}
             aria-label={number(i + 1) + " " + item.title[lang]}
+            title={item.caption[lang]}
             onClick={() => choose(i)}>
-            <Image src={item.developed} alt="" draggable={false}
+            <Image src={item.developed} alt={item.alt[lang]} draggable={false}
               sizes="(max-width: 760px) 18vw, (max-width: 1340px) 16vw, 210px" />
             <span aria-hidden>{number(i + 1)}</span>
           </button>

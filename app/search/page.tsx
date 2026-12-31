@@ -5,7 +5,11 @@ import Footer from "../components/Footer";
 import { PageShell, PageHero } from "../components/Page";
 import SearchClient from "./SearchClient";
 
-export const metadata = sectionMetadata("/search", "按标题、摘要或标签搜索文章。");
+export const revalidate = 300;
+export const metadata = {
+  ...sectionMetadata("/search", "按标题、摘要或标签搜索文章。"),
+  robots: { index: false, follow: true },
+};
 
 export default async function SearchPage() {
   const posts = (await getAllPosts({ onlyPost: true })) ?? [];

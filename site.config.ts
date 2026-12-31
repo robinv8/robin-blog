@@ -2,7 +2,7 @@ export const siteConfig = {
     title: 'Robin Ren',
     author: 'Robin',
     email: 'hello@robinren.me',
-    description: '我是 Robin，住在杭州。这里有我写的文章、做过的项目和拍的照片。',
+    description: '住在杭州，写了十多年代码。现在在 MindFly Lab 做 AI 产品，也折腾 3D 打印和小硬件。这里有我做的「出片」和像素时钟「迷你时光」，还有写下的生活日常。',
     language: 'zh-CN',
     link: 'https://robinren.me',
     notionPageId: process.env.NOTION_PAGE_ID || '067dd719a912471ea9a3ac10710e7fdf', // Default to the demo ID if env is missing

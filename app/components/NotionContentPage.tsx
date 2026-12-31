@@ -1,3 +1,4 @@
+import { isEmptyShelf } from "@/lib/notion/books";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getAllPosts, getPostBlocks } from "@/lib/notion";
@@ -33,8 +34,7 @@ export default async function NotionContentPage({
   en: string;
 }) {
   const { content, first, article } = await getNotionContent(slug);
-  const emptyShelf = slug === "books" && (content.length === 0 ||
-    (content.length === 1 && first?.type === "text" && first.properties?.title?.[0]?.[0] === "暂无内容"));
+  const emptyShelf = slug === "books" && isEmptyShelf(content, first);
 
   return (
     <PageShell>

@@ -11,7 +11,7 @@ import { NotionPageRenderer } from "../../components/NotionPageRenderer";
 import TableOfContents from "./TableOfContents";
 import { getHeadings, getReadingStats } from "./postMeta";
 import { useLang } from "../../components/LangProvider";
-import { getPostLang, type Lang } from "@/lib/i18n";
+import { getPostLang } from "@/lib/i18n";
 import { getTags } from "@/lib/tags";
 import { formatDate } from "@/lib/date";
 import { profile } from "@/content/profile";
@@ -19,32 +19,30 @@ import { siteConfig } from "@/site.config";
 import styles from "./Article.module.css";
 import type { Post } from "@/schema/post";
 
-export interface PostVariant {
+interface PostContent {
   post: Post;
   recordMap: ExtendedRecordMap;
 }
 
 interface AdjacentPost {
-  slug: string;
-  title: Record<Lang, string>;
+  href: string;
+  title: string;
 }
 
 const ARTICLE_ID = "post-body";
 
 export default function PostView({
-  variants,
+  post, recordMap, translation,
   newerPost,
   olderPost,
-}: {
-  variants: PostVariant[];
+}: PostContent & {
+  translation: string | null;
   newerPost?: AdjacentPost | null;
   olderPost?: AdjacentPost | null;
 }) {
-  const { lang, setLang } = useLang();
+  const { lang } = useLang();
   const isEn = lang === "en";
-  const { post, recordMap } = variants.find((v) => getPostLang(v.post) === lang) ?? variants[0];
   const postLang = getPostLang(post);
-  const hasTranslation = variants.some((v) => getPostLang(v.post) !== postLang);
   const tags = getTags(post);
   const date = formatDate(post.date);
   const headings = useMemo(() => getHeadings(recordMap, post.id), [recordMap, post.id]);
@@ -53,17 +51,17 @@ export default function PostView({
 
   return (
     <PageShell>
-      <SiteHeader title={post.title} />
+      <SiteHeader translation={translation} />
       <main className={`${styles.reader} ${headings.length ? styles.withContents : ""}`}>
         <header className={styles.intro}>
           <div className={styles.actions}>
             <Link href="/posts">
               <span aria-hidden>←</span> {isEn ? "All posts" : "全部文章"}
             </Link>
-            {hasTranslation && (
-              <button type="button" onClick={() => setLang(postLang === "zh" ? "en" : "zh")}>
+            {translation && (
+              <Link href={translation} className={styles.translation} hrefLang={isEn ? "zh-CN" : "en"}>
                 {postLang === "zh" ? "Read in English" : "阅读中文版"}
-              </button>
+              </Link>
             )}
           </div>
           <h1 lang={postLang}>{post.title}</h1>
@@ -100,15 +98,15 @@ export default function PostView({
           {(olderPost || newerPost) && (
             <nav aria-label={isEn ? "More posts" : "更多文章"} className={styles.adjacent}>
               {olderPost && (
-                <Link href={`/posts/${encodeURIComponent(olderPost.slug)}`}>
+                <Link href={olderPost.href}>
                   <span>{isEn ? "← Previous" : "← 上一篇"}</span>
-                  {olderPost.title[lang]}
+                  {olderPost.title}
                 </Link>
               )}
               {newerPost && (
-                <Link href={`/posts/${encodeURIComponent(newerPost.slug)}`} className={styles.next}>
+                <Link href={newerPost.href} className={styles.next}>
                   <span>{isEn ? "Next →" : "下一篇 →"}</span>
-                  {newerPost.title[lang]}
+                  {newerPost.title}
                 </Link>
               )}
             </nav>

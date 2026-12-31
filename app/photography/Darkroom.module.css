@@ -157,6 +157,8 @@
 }
 :global(.dark) .strip { background: linear-gradient(100deg, #3b2d23, #2d231f 42%, #33271f 78%, #2a211d); }
 .strip button {
+  /* Opening a frame link should leave the full print above the strip in view. */
+  scroll-margin-top: 100vh;
   display: block;
   flex: 1 1 0;
   min-width: 0;

@@ -29,7 +29,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="zh-CN" className="scroll-smooth" suppressHydrationWarning>
+    <LangProvider>
       {gaMeasurementId ? (
         <head>
           {/* Google tag (gtag.js) */}
@@ -54,9 +54,9 @@ gtag('config', '${gaMeasurementId}');`,
           enableSystem
           disableTransitionOnChange
         >
-          <LangProvider>{children}</LangProvider>
+          {children}
         </ThemeProvider>
       </body>
-    </html>
+    </LangProvider>
   );
 }

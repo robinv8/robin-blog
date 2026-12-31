@@ -6,7 +6,7 @@ import { createCanvas, GlobalFonts, loadImage, type Image, type SKRSContext2D } 
 import { paintDisplay } from "../app/components/weekendDisplay";
 import { albumTitle, pageTitles } from "../content/pageTitles";
 import { formatDate } from "../lib/date";
-import { postsForLang } from "../lib/i18n";
+import { postsForLang, translatedPosts, postPath } from "../lib/i18n";
 import { getAllTagsFromPosts } from "../lib/tags";
 
 const W = 1200, H = 630;
@@ -23,6 +23,7 @@ for (const [name, path] of Object.entries(fonts)) {
 }
 
 const sections = {
+  "/en": ["weekend-couple", "Code, side projects and everyday life."],
   "/": ["weekend-couple", "写代码，做产品，也记录生活。"],
   "/about": ["coffee", "写了十多年代码，也喜欢骑车、做咖啡。"],
   "/projects": ["printer", "从软件到小硬件，都是自己想用的东西。"],
@@ -66,7 +67,7 @@ async function render({ path, title, date, cover, tag }: Card) {
     g.drawImage(cover, (W-w)/2, (H-h)/2, w, h);
     return canvas.encode("jpeg", 92);
   }
-  const home = path === "/";
+  const home = path === "/" || path === "/en";
   const section = sections[path as keyof typeof sections];
   const fallback = tag ? "/tags" : path.startsWith("/photography/") ? "/photography" : "/posts";
   const [artwork, description] = section ?? sections[fallback];
@@ -192,13 +193,14 @@ async function main() {
   }
 
   await save({path:"/", title:siteConfig.title});
+  await save({path:"/en", title:siteConfig.title});
   for (const [path, label] of Object.entries(pageTitles)) await save({path,title:label.zh});
   for (const tag of Object.keys(getAllTagsFromPosts(posts))) {
     if (tag.trim()) await save({path:"/tags/" + encodeURIComponent(tag), title:"#"+tag, tag:true});
   }
-  for (const post of [...postsForLang(posts, "zh"), ...postsForLang(albums, "zh")]) {
+  for (const post of [...postsForLang(posts, "zh"), ...postsForLang(albums, "zh"), ...translatedPosts(posts)]) {
     const album = post.type?.[0]?.toLowerCase() === "photography";
-    const path = (album ? "/photography/" : "/posts/") + encodeURIComponent(post.slug ?? post.id);
+    const path = album ? "/photography/" + encodeURIComponent(post.slug ?? post.id) : postPath(post);
     const title = album ? albumTitle(post.title).zh : post.title ?? siteConfig.title;
     const cover = await readCover(post.page_cover, siteConfig.link);
     if (post.page_cover) console.log("[og]", path, cover ? "cover" : "unavailable cover, using title");

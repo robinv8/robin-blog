@@ -1,20 +1,25 @@
 "use client";
 
+import Link from "next/link";
 import { useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
 import { useLang } from "./LangProvider";
 
 const noopSubscribe = () => () => {};
 
-function LangSwitch() {
+type SwitchProps = { translation?: string | null };
+
+function LangSwitch({ translation }: SwitchProps) {
   const { lang, setLang } = useLang();
+  if (translation === null) return null;
+  const label = lang === "zh" ? "Switch to English" : "切换到中文";
+  const content = lang === "zh" ? "EN" : "中";
+  if (translation) {
+    return <Link href={translation} hrefLang={lang === "zh" ? "en" : "zh-CN"} title={label} aria-label={label}>{content}</Link>;
+  }
   return (
-    <button
-      onClick={() => setLang(lang === "zh" ? "en" : "zh")}
-      title={lang === "zh" ? "Switch to English" : "切换到中文"}
-      aria-label={lang === "zh" ? "Switch to English" : "切换到中文"}
-    >
-      {lang === "zh" ? "EN" : "中"}
+    <button onClick={() => setLang(lang === "zh" ? "en" : "zh")} title={label} aria-label={label}>
+      {content}
     </button>
   );
 }
@@ -40,10 +45,10 @@ function ThemeSwitch() {
   );
 }
 
-export default function Toggles() {
+export default function Toggles({ translation }: SwitchProps) {
   return (
     <>
-      <LangSwitch />
+      <LangSwitch translation={translation} />
       <ThemeSwitch />
     </>
   );

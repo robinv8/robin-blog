@@ -30,3 +30,12 @@ export function postsForLang(posts: Post[], lang: Lang): Post[] {
   }
   return [...bySlug.values()];
 }
+
+export function postPath(post: Post): string {
+  const prefix = getPostLang(post) === 'en' ? '/en' : '';
+  return `${prefix}/posts/${encodeURIComponent(post.slug ?? post.id)}`;
+}
+
+export function translatedPosts(posts: Post[]): Post[] {
+  return postsForLang(posts, 'en').filter(post => getPostLang(post) === 'en');
+}

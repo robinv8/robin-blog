@@ -49,7 +49,7 @@ async function routes(path) {
     pages.add(url.pathname);
   }
   assert(pages.has("/") && pages.has("/posts"), "Missing sitemap pages");
-  pages.add("/search");
+  assert(pages.has("/en") && !pages.has("/search"), "Invalid sitemap language or search entry");
   return pages;
 }
 
@@ -73,7 +73,7 @@ function imagePath(html, path) {
   for (const key of ["canonical", "og:url"]) {
     assert(new URL(get(key)).href === origin + path, "Incorrect " + key);
   }
-  assert(get("og:type") === (path.startsWith("/posts/") ? "article" : "website"), "Incorrect og:type");
+  assert(get("og:type") === (/^\/(en\/)?posts\//.test(path) ? "article" : "website"), "Incorrect og:type");
   assert(get("twitter:card") === "summary_large_image", "Incorrect Twitter card");
   for (const key of ["title", "description", "image", "image:alt"]) {
     assert(get("twitter:" + key) === get("og:" + key), "Twitter and OG disagree on " + key);
@@ -85,8 +85,36 @@ function imagePath(html, path) {
   return new URL(image).pathname;
 }
 
+function verifySeo(html, path) {
+  const english = path === "/en" || path.startsWith("/en/");
+  const primary = english ? path.slice(3) || "/" : path;
+  const alternate = primary === "/" ? "/en" : "/en" + primary;
+  assert(html.includes('<html lang="' + (english ? "en" : "zh-CN") + '"'), "Incorrect HTML language");
+  assert(/<title>[^<]+<\/title>/.test(html) && /<meta name="description" content="[^"]+"/.test(html), "Missing title or summary");
+  const noIndex = /<meta name="robots" content="[^"]*noindex/.test(html);
+  assert(noIndex !== indexed.has(path), "Robots and sitemap disagree");
+  const languages = new Map([...html.matchAll(/<link rel="alternate" hrefLang="([^"]+)" href="([^"]+)"/gi)]
+    .map(([, lang, url]) => [lang, new URL(url).href]));
+  if (indexed.has(alternate)) {
+    assert(languages.get("zh-CN") === origin + primary && languages.get("x-default") === origin + primary
+      && languages.get("en") === origin + alternate, "Incorrect language alternatives");
+    assert(html.includes('href="' + (english ? primary : alternate) + '"'), "Missing translation link");
+  } else assert(!languages.size, "Nonexistent translation");
+  const schemas = new Map([...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .map(([, json]) => { const data = JSON.parse(json); return [data["@type"], data]; }));
+  const expected = new Map([["/", "WebSite"], ["/about", "ProfilePage"], ["/projects", "ItemList"], ["/photography", "ImageGallery"]]);
+  if (expected.has(primary)) assert(schemas.has(expected.get(primary)), "Missing page schema");
+  if (primary.startsWith("/posts/")) {
+    const post = schemas.get("BlogPosting");
+    assert(post?.mainEntityOfPage === origin + path && post.author?.name && post.headline, "Incorrect article schema");
+    assert(schemas.has("BreadcrumbList"), "Missing article breadcrumbs");
+  }
+}
+
 async function verify(path) {
-  const image = imagePath((await load(path, "text/html")).toString(), path);
+  const html = (await load(path, "text/html")).toString();
+  verifySeo(html, path);
+  const image = imagePath(html, path);
   const bytes = await load(image, "image/jpeg");
   assert(bytes.length >= 3 && bytes.readUIntBE(0, 3) === 0xffd8ff, "Invalid JPEG");
   const { width, height } = await loadImage(bytes);
@@ -94,7 +122,11 @@ async function verify(path) {
   return image;
 }
 
-const pages = await retry("/sitemap.xml", routes);
+const indexed = await retry("/sitemap.xml", routes);
+const pages = new Set([...indexed, "/search", "/books"]);
+// Single-post tags stay navigable even when excluded from the sitemap.
+const tags = (await load("/tags", "text/html")).toString();
+for (const [, path] of tags.matchAll(/<a\b[^>]*\shref="(\/tags\/[^"]+)"/g)) pages.add(path);
 const queue = pages.values();
 const owners = new Map();
 async function worker() {
@@ -105,4 +137,4 @@ async function worker() {
   }
 }
 await Promise.all(Array.from({ length: 4 }, worker));
-console.log("Verified OG and Twitter cards for " + owners.size + " routes on " + (live ? origin : "disk"));
+console.log("Verified SEO, OG and Twitter cards for " + owners.size + " routes on " + (live ? origin : "disk"));

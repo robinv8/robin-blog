@@ -2,13 +2,14 @@ import { sectionMetadata } from "@/lib/metadata";
 import Link from "next/link";
 import { getAllPosts } from "@/lib/notion";
 import { getAllTagsFromPosts, getTags } from "@/lib/tags";
-import { postsForLang } from "@/lib/i18n";
+import { postPath, postsForLang } from "@/lib/i18n";
 import SiteHeader from "../components/Header";
 import Footer from "../components/Footer";
 import { T } from "../components/LangProvider";
 import { PageShell, PageHero } from "../components/Page";
 
-export const metadata = sectionMetadata("/tags", "按标签浏览文章。");
+export const revalidate = 300;
+export const metadata = sectionMetadata("/tags", "按主题浏览 Robin 的技术文章、生活随笔和年终总结。");
 
 export default async function TagsPage() {
   const posts = (await getAllPosts({ onlyPost: true })) ?? [];
@@ -44,11 +45,14 @@ export default async function TagsPage() {
                       {tag}
                       <sup className="ml-2 font-sans text-[13px] text-bl-acc tabular-nums">{count}</sup>
                     </Link>
-                    <Link className="w-fit py-1 text-[15px] leading-relaxed text-pretty text-bl-soft hover:text-bl-acc sm:text-base"
-                      href={`/posts/${encodeURIComponent(zh.slug ?? zh.id)}`}>
-                      <span className="sr-only"><T zh="最新一篇 " en="Latest post " /></span>
-                      <T zh={zh.title ?? ""} en={en.title ?? ""} /> <span className="text-bl-muted" aria-hidden>→</span>
-                    </Link>
+                    <T
+                      zh={<Link className="w-fit py-1 text-[15px] leading-relaxed text-pretty text-bl-soft hover:text-bl-acc sm:text-base" href={postPath(zh)}>
+                        <span className="sr-only">最新一篇 </span>{zh.title} <span className="text-bl-muted" aria-hidden>→</span>
+                      </Link>}
+                      en={<Link className="w-fit py-1 text-[15px] leading-relaxed text-pretty text-bl-soft hover:text-bl-acc sm:text-base" href={postPath(en)}>
+                        <span className="sr-only">Latest post </span>{en.title} <span className="text-bl-muted" aria-hidden>→</span>
+                      </Link>}
+                    />
                   </li>
                 );
               })}
