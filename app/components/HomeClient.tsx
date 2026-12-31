@@ -22,14 +22,14 @@ function Introduction() {
       <h1>{first} <i>{last}</i></h1>
       {en ? (
         <>
-          <p>I live in Hangzhou and have been writing code for over a decade. These days I work on MindMux and <Link href="/projects#brain-md">brain.md</Link> at MindFly Lab.</p>
-          <p>I turned <Link href="/posts/macbook-pro-fnos-nas-setup">an old MacBook into a NAS</Link>. Lately I’ve been tinkering with 3D prints and electronics.</p>
-          <p>I love making coffee, cycling with a friend, and taking my kid out.</p>
+          <p>I’m a founding engineer at MindFly Lab in Hangzhou. After a decade of writing code, I spend more of my time on product design.</p>
+          <p>I built <Link href="/photography">Chupian</Link> to improve the photos I take of my wife. I also made a <a href="https://clock.robinren.me/">pixel clock</a> that turns photos into clock faces.</p>
+          <p>I like making coffee, cycling with a friend and taking my son out.</p>
         </>
       ) : (
         <>
-          <p>我住在杭州，写了十多年代码。现在在 MindFly&nbsp;Lab 做 MindMux 和 <Link href="/projects#brain-md">brain.md</Link>。</p>
-          <p>家里的 <Link href="/posts/macbook-pro-fnos-nas-setup">NAS</Link> 是用旧电脑改的。最近在玩 3D 打印，想给打印出来的小玩意儿通上电。</p>
+          <p>住在杭州，写了十多年代码。现在是 MindFly&nbsp;Lab 的创始工程师，把更多时间花在了产品设计上。</p>
+          <p>为了给太太拍好照片，我做了<Link href="/photography">「出片」</Link>。还做了一只<a href="https://clock.robinren.me/">像素时钟</a>，能用自己的照片做表盘。</p>
           <p>喜欢做咖啡，跟搭子骑车，遛娃。</p>
         </>
       )}

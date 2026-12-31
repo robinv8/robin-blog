@@ -68,11 +68,11 @@ export default function WeekendClock() {
         <span className={styles.lamp} aria-hidden />
       </div>
       <figcaption>
-        <span>{en ? "Weekend · A clock concept" : "《周末》桌钟构想"}</span>
+        <span>{riding ? (en ? "Cycling with my wife" : "和太太去骑车") : (en ? "Hangzhou time" : "杭州时间")}</span>
         <button type="button" aria-pressed={riding} onClick={() => setRiding(value => !value)}>
           <span className={styles.dial} aria-hidden />
           <span className={styles.hint}>
-            {en ? (riding ? "Back to the clock" : "Press for a ride") : (riding ? "再按一下看时间" : "按一下，去骑车")}
+            {en ? (riding ? "Show the time" : "Press for a ride") : (riding ? "再按一下看时间" : "按一下，去骑车")}
           </span>
           <svg className={styles.arrow} viewBox="0 0 56 62" aria-hidden fill="none" strokeLinecap="round" strokeLinejoin="round">
             <path d="M53 60Q9 53 9 3M1 15Q8 5 9 2L18 14" stroke="#ffe3c0" strokeWidth="4" />

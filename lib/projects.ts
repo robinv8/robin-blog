@@ -2,6 +2,7 @@ export const WORK_KIND = {
   photo: { zh: "摄影", en: "Photography" },
   writing: { zh: "在写", en: "In progress" },
   android: { zh: "Android", en: "Android" },
+  clock: { zh: "像素时钟", en: "Pixel clock" },
   extension: { zh: "浏览器扩展", en: "Extension" },
   web: { zh: "网页工具", en: "Web app" },
 };
@@ -47,6 +48,16 @@ export const WORKS: Work[] = [
     descZh: "让孩子和 AI 朋友小安打电话、聊聊天。",
     descEn: "Kids can call or text Xiao’an, an AI friend.",
     kind: "android",
+  },
+  {
+    id: "mini-time",
+    group: "everyday",
+    zh: "迷你时光",
+    en: "Mini Time",
+    url: "https://clock.robinren.me/",
+    descZh: "一只 64 × 64 的像素时钟，可以用自己的照片做表盘。",
+    descEn: "A 64 × 64 pixel clock that turns your own photos into clock faces.",
+    kind: "clock",
   },
   {
     id: "x-history",

@@ -18,7 +18,7 @@ export default function Workshop({ bridge }: { bridge?: { src: string; href: str
           <img src={bridge.src} alt={en ? "My photo of the orange footbridge" : "我拍的橙色步行桥"}
             ref={image => { if (image?.complete && !image.naturalWidth) setMissing(true); }}
             onError={() => setMissing(true)} />
-          <span>{en ? "The footbridge" : "桥的原型"} <span aria-hidden>↗</span></span>
+          <span>{en ? "My bridge photo" : "我拍的小桥"} <span aria-hidden>↗</span></span>
         </Link>
       )}
       <Link href="/#weekend" className={styles.printer}>
@@ -29,7 +29,7 @@ export default function Workshop({ bridge }: { bridge?: { src: string; href: str
           <path d="M39 51Q7 47 10 4M2 14L10 4L17 16" stroke="#ffe3c0" strokeWidth="4" />
           <path d="M39 51Q7 47 10 4M2 14L10 4L17 16" stroke="#582808" strokeWidth="1.5" />
         </svg>
-        <span className={styles.seeClock}>{en ? "See the clock" : "看看桌钟"}</span>
+        <span className={styles.seeClock}>{en ? "Go for a ride" : "去骑车"}</span>
       </Link>
     </div>
   );
